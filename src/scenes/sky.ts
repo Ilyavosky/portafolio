@@ -1,7 +1,7 @@
 import after from "../media/sky-1991.webp";
 import before from "../media/sky-1950.webp";
 import difference from "../media/sky-diff.webp";
-import { $, $$, chapterTimeline, reduced, whileVisible } from "../util";
+import { $, $$, chapterTimeline, compact, openArea, reduced, sideways, whileVisible } from "../util";
 
 type Mode = "blink" | "diff";
 
@@ -41,8 +41,12 @@ export function initSky() {
     canvas.width = width * ratio;
     canvas.height = height * ratio;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const wide = width >= 1024;
+    const wide = !compact.matches;
+    const area = openArea("spectrahive");
+    const controls = $(".sky-ui").offsetTop + $(".segmented").offsetTop;
     const aspect = 2200 / 1296;
+    const tight = !wide && !sideways.matches && controls - area.top < 190;
+    const middle = tight ? { x: width - 90, y: ($("#spectrahive .head").offsetTop + $("#spectrahive .title").offsetHeight + controls) / 2 } : { x: area.x, y: (area.top + controls) / 2 };
     const w = Math.max(width * (wide ? 1.04 : 1), height * aspect * (wide ? 1.12 : 1));
     const h = w / aspect;
     const center = { x: (STAR[0].x + STAR[1].x) / 2, y: (STAR[0].y + STAR[1].y) / 2 };
@@ -50,8 +54,8 @@ export function initSky() {
     frame = {
       w,
       h,
-      x: clamp(width * (wide ? 0.66 : 0.6) - center.x * w, width - w),
-      y: clamp(height * (wide ? 0.42 : 0.43) - center.y * h, height - h),
+      x: clamp((wide ? width * 0.66 : middle.x) - center.x * w, width - w),
+      y: clamp((wide ? height * 0.42 : middle.y) - center.y * h, height - h - (wide || sideways.matches ? 0 : 150)),
     };
   };
   addEventListener("resize", resize);

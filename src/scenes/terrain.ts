@@ -1,7 +1,7 @@
 import aerial from "../media/aerial.webp";
 import droneImage from "../media/drone.webp";
 import { gsap } from "gsap";
-import { $, chapterTimeline, reduced, whileVisible } from "../util";
+import { $, chapterTimeline, compact, openArea, reduced, whileVisible } from "../util";
 
 type Point = [number, number];
 
@@ -51,11 +51,15 @@ export function initTerrain() {
   let width = 0;
   let height = 0;
   let ratio = 1;
+  let wide = true;
+  let area = { x: 0, top: 0, bottom: 0 };
 
   const resize = () => {
     ratio = Math.min(devicePixelRatio, 1.75);
     width = canvas.clientWidth;
     height = canvas.clientHeight;
+    wide = !compact.matches;
+    area = openArea("rastroaereo");
     canvas.width = lit.width = width * ratio;
     canvas.height = lit.height = height * ratio;
   };
@@ -83,14 +87,13 @@ export function initTerrain() {
   };
 
   const frameOf = () => {
-    const wide = width >= 1024;
     const cover = Math.max(width, height * ASPECT);
     const w = cover * (1.02 + state.dive * (wide ? 1.15 : 0.55));
     const h = w / ASPECT;
-    const focus = { x: wide ? 0.67 : 0.55, y: wide ? 0.47 : 0.45 };
+    const focus = wide ? { x: width * 0.67, y: height * 0.47 } : { x: area.x, y: (area.top + area.bottom) / 2 - 20 };
     const clamp = (value: number, low: number) => Math.min(0, Math.max(low, value));
     const wideShot = { x: wide ? (width - w) / 2 : width * 0.5 - 0.5 * w, y: (height - h) / 2 };
-    const closeUp = { x: width * focus.x - PERSON.x * w, y: height * focus.y - PERSON.y * h };
+    const closeUp = { x: focus.x - PERSON.x * w, y: focus.y - PERSON.y * h };
     return {
       w,
       h,
@@ -161,8 +164,8 @@ export function initTerrain() {
       context.stroke();
       context.globalAlpha = 1;
     }
-    label.style.setProperty("--x", `${width >= 1024 ? px + half + 14 : px - 84}px`);
-    label.style.setProperty("--y", `${width >= 1024 ? py - 24 : py + half + 14}px`);
+    label.style.setProperty("--x", `${wide ? px + half + 14 : px - 84}px`);
+    label.style.setProperty("--y", `${wide ? py - 24 : py + half + 14}px`);
   });
 
   const timeline = chapterTimeline("rastroaereo");

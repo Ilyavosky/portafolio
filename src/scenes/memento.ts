@@ -24,13 +24,18 @@ export function initMemento() {
   const tiles = $$(".tile");
   const frames = $$<HTMLImageElement>(".film-screen img");
   const agents = $$(".agents li");
-  const spots = tiles.map((_, i) => ({
-    x: ((i % 5) + 0.5 + (next() - 0.5) * 0.55) / 5,
-    y: (Math.floor(i / 5) + 0.5 + (next() - 0.5) * 0.25) / 3.35,
-    turn: (next() - 0.5) * 22,
-  }));
+  const spots = tiles.map(() => ({ dx: (next() - 0.5) * 0.55, dy: (next() - 0.5) * 0.25, turn: (next() - 0.5) * 22 }));
+  const columns = () => (box.clientWidth / box.clientHeight < 1.35 ? 4 : 5);
+  const spotX = (i: number) => {
+    const x = ((i % columns()) + 0.5 + spots[i].dx) / columns();
+    return columns() === 4 ? 0.5 + (x - 0.5) * 0.88 : x;
+  };
+  const spotY = (i: number) => (Math.floor(i / columns()) + 0.5 + spots[i].dy) / (columns() === 4 ? 4.1 : 3.35);
 
-  const measure = () => box.style.setProperty("--w", `${Math.min(box.clientWidth * 0.235, box.clientHeight * 0.47)}px`);
+  const measure = () => {
+    const [across, down] = columns() === 4 ? [0.3, 0.31] : [0.235, 0.47];
+    box.style.setProperty("--w", `${Math.min(box.clientWidth * across, box.clientHeight * down)}px`);
+  };
   measure();
   addEventListener("resize", measure);
   const tileWidth = () => parseFloat(box.style.getPropertyValue("--w"));
@@ -50,15 +55,15 @@ export function initMemento() {
     timeline.fromTo(
       tile,
       {
-        x: () => box.clientWidth * (spots[i].x + (i % 2 ? 0.5 : -0.2)),
+        x: () => box.clientWidth * (spotX(i) + (i % 2 ? 0.5 : -0.2)),
         y: () => box.clientHeight * (1.3 + (i % 3) * 0.25),
         rotation: spots[i].turn * 3,
         scale: 1,
         opacity: 1,
       },
       {
-        x: () => box.clientWidth * spots[i].x - tileWidth() / 2,
-        y: () => box.clientHeight * spots[i].y - tileHeight() / 2,
+        x: () => box.clientWidth * spotX(i) - tileWidth() / 2,
+        y: () => box.clientHeight * spotY(i) - tileHeight() / 2,
         rotation: spots[i].turn,
         duration: 0.8,
         ease: "power3.out",
