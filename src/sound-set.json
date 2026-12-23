@@ -1,0 +1,18 @@
+{
+  "name": "Portafolio",
+  "transform": { "pitch": 0.94, "decay": 1.1, "send": 1.1 },
+  "cues": {
+    "latch": [
+      { "kind": "tone", "at": 0, "wave": "triangle", "f": 150, "f2": 92, "glide": 0.05, "a": 0.003, "d": 0.12, "peak": 0.28, "send": 0.08 },
+      { "kind": "tone", "at": 0.004, "wave": "sine", "f": 1240, "f2": null, "glide": 0.06, "a": 0.002, "d": 0.07, "peak": 0.035, "send": 0.25 },
+      { "kind": "noise", "at": 0, "filter": "bandpass", "f": 1900, "f2": null, "glide": 0.1, "q": 1.2, "a": 0.002, "d": 0.022, "peak": 0.14, "send": 0 },
+      { "kind": "noise", "at": 0.045, "filter": "lowpass", "f": 700, "f2": null, "glide": 0.1, "q": 1, "a": 0.002, "d": 0.03, "peak": 0.08, "send": 0 }
+    ],
+    "whoosh": [
+      { "kind": "noise", "at": 0, "filter": "bandpass", "f": 900, "f2": 3400, "glide": 0.2, "q": 0.8, "a": 0.05, "d": 0.24, "peak": 0.1, "send": 0.06 },
+      { "kind": "noise", "at": 0.04, "filter": "highpass", "f": 4200, "f2": null, "glide": 0.1, "q": 0.8, "a": 0.004, "d": 0.035, "peak": 0.045, "send": 0 },
+      { "kind": "noise", "at": 0.1, "filter": "highpass", "f": 5000, "f2": null, "glide": 0.1, "q": 0.8, "a": 0.004, "d": 0.04, "peak": 0.05, "send": 0 },
+      { "kind": "noise", "at": 0.17, "filter": "highpass", "f": 3800, "f2": null, "glide": 0.1, "q": 0.8, "a": 0.004, "d": 0.05, "peak": 0.035, "send": 0 }
+    ]
+  }
+}
