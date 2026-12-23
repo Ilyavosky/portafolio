@@ -74,6 +74,24 @@ export function initChrome() {
     }
   };
   addEventListener("scroll", adapt, { passive: true });
+
+  let layoutWidth = innerWidth;
+  let place = { chapter: chapters[0], progress: 0 };
+  const remember = () => {
+    if (innerWidth !== layoutWidth) return;
+    const chapter = [...chapters].reverse().find((c) => c.getBoundingClientRect().top <= 1) ?? chapters[0];
+    place = { chapter, progress: -chapter.getBoundingClientRect().top / (chapter.offsetHeight - innerHeight) };
+  };
+  addEventListener("scroll", remember, { passive: true });
+  ScrollTrigger.addEventListener("refresh", () => {
+    if (innerWidth === layoutWidth) return;
+    layoutWidth = innerWidth;
+    const { chapter, progress } = place;
+    const target = chapter.getBoundingClientRect().top + scrollY + progress * (chapter.offsetHeight - innerHeight);
+    lenis?.resize();
+    if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
+    else scrollTo(0, target);
+  });
   ScrollTrigger.addEventListener("refresh", adapt);
   adapt();
 
