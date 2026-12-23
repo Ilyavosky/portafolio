@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ilya Cortés Ruiz, desarrollador backend</title>
+    <meta name="description" content="Portafolio de Ilya Cortés Ruiz, desarrollador backend y de IA en Tuxtla Gutiérrez. APIs, bases de datos y agentes en FastAPI, Ktor, Node.js y PostgreSQL." />
+    <meta property="og:title" content="Ilya Cortés Ruiz, desarrollador backend" />
+    <meta property="og:description" content="Construyo la parte que no se ve: APIs, bases de datos y agentes de IA." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta name="theme-color" content="#eef1f6" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#memento">Saltar a los proyectos</a>
+
+    <header class="bar" data-adapt>
+      <a class="bar-name" href="#inicio">Ilya Cortés <span>Ruiz</span></a>
+      <nav class="bar-actions" aria-label="Acciones">
+        <button class="pill pill-line bar-index" type="button" aria-haspopup="dialog">Índice</button>
+        <a class="pill pill-line bar-cv" href="/Ilya_Cortes_Ruiz_CV.pdf" download>Descargar CV</a>
+        <a class="pill pill-solid" href="mailto:ilyacortesruiz@gmail.com">Escribirme</a>
+      </nav>
+    </header>
+
+    <nav class="rail" data-adapt aria-label="Proyectos y secciones">
+      <ol>
+        <li><a href="#memento">Memento</a></li>
+        <li><a href="#spectrahive">SpectraHive</a></li>
+        <li><a href="#kairo">Kairo</a></li>
+        <li><a href="#rastroaereo">RastroAéreo</a></li>
+        <li><a href="#safeit">SafeIT</a></li>
+        <li><a href="#healthcare">Healthcare</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ol>
+    </nav>
+
+    <dialog class="menu" aria-label="Índice">
+      <button class="pill pill-line menu-close" type="button">Cerrar</button>
+      <ol class="menu-list"></ol>
+    </dialog>
+
+    <main>
+      <section class="chapter hero" id="inicio" data-theme="light">
+        <div class="stage">
+          <canvas class="bleed" id="stack-canvas" aria-hidden="true"></canvas>
+          <div class="hero-copy">
+            <h1>Construyo la parte que no se ve.</h1>
+            <p>Soy Ilya, desarrollador backend. Hago las APIs, las bases de datos y los agentes de IA que sostienen un producto.</p>
+          </div>
+          <ol class="layers" aria-label="Las capas de un producto">
+            <li class="layer">
+              <h2>Interfaz</h2>
+              <p>Es lo único que ves. Todo lo que importa pasa debajo.</p>
+            </li>
+            <li class="layer">
+              <h2>API</h2>
+              <p>FastAPI, Ktor y Express. Contratos claros, sesiones con JWT y errores que siempre tienen la misma forma.</p>
+            </li>
+            <li class="layer">
+              <h2>Lógica</h2>
+              <p>Arquitectura hexagonal: las reglas del negocio no dependen del framework ni de la base.</p>
+            </li>
+            <li class="layer">
+              <h2>Cola de trabajos</h2>
+              <p>Lo pesado corre aparte y se reintenta si falla. Celery con Redis, o una cola en PostgreSQL.</p>
+            </li>
+            <li class="layer">
+              <h2>Datos</h2>
+              <p>PostgreSQL con Row Level Security, para que cada persona vea solo lo suyo.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="chapter" id="memento" data-theme="dark">
+        <div class="stage">
+          <div class="head">
+            <h2 class="title">Memento</h2>
+            <p class="lede">Un grupo sube sus fotos. Cinco agentes devuelven un video.</p>
+          </div>
+          <div class="visual memento" aria-hidden="true">
+            <div class="tiles"></div>
+            <div class="film">
+              <div class="film-screen"></div>
+              <div class="film-bar"><span></span></div>
+            </div>
+            <ol class="agents">
+              <li><b>Curator</b> describe cada foto y mide su calidad</li>
+              <li><b>Narrator</b> escribe la historia</li>
+              <li><b>Designer</b> arma el montaje</li>
+              <li><b>Reviewer</b> revisa duración y medios</li>
+              <li><b>Editor</b> renderiza el video</li>
+            </ol>
+          </div>
+          <div class="facts">
+            <p>Backend en equipo para el hackathon Deskathon 2026.</p>
+            <ul>
+              <li>Pipeline de agentes con Gemini sobre una cola de jobs en PostgreSQL con reintentos</li>
+              <li>PostgreSQL con Row Level Security para accesos y MongoDB para los resultados de los agentes</li>
+            </ul>
+            <p class="links"><a href="https://github.com/Ilyavosky/memento-backend">Ver el código</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="spectrahive" data-theme="dark">
+        <div class="stage">
+          <canvas class="bleed" id="sky-canvas" aria-hidden="true"></canvas>
+          <div class="head">
+            <h2 class="title">SpectraHive</h2>
+            <p class="lede">Una de estas estrellas se mueve. Tócala.</p>
+          </div>
+          <div class="visual sky-ui">
+            <div class="segmented" role="group" aria-label="Vista del cielo">
+              <button type="button" data-mode="blink" aria-pressed="true">Alternar épocas</button>
+              <button type="button" data-mode="diff" aria-pressed="false">Ver la diferencia</button>
+            </div>
+            <p class="sky-status" role="status">Placa real de 1950</p>
+          </div>
+          <div class="facts">
+            <p>Ciencia ciudadana con datos de SPHEREx, en equipo para NASA Space Apps 2026.</p>
+            <ul>
+              <li>Esquema en PostgreSQL: una anomalía se confirma con 3 votos coincidentes</li>
+              <li>Validación de coordenadas y despliegue en AWS EC2 con Docker, Nginx y TLS</li>
+            </ul>
+            <p class="links"><a href="https://spectrahive.ilyacori.com">Abrir la app</a><a href="https://github.com/Ilyavosky/spectrahive-database">Ver el código</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="kairo" data-theme="light">
+        <div class="stage">
+          <div class="head">
+            <h2 class="title">Kairo</h2>
+            <p class="lede">Reenvías el mensaje como te llegó. Queda agendado.</p>
+          </div>
+          <div class="visual kairo" aria-hidden="true">
+            <div class="phone">
+              <img src="/src/media/phone.webp" width="1095" height="1364" alt="" />
+              <div class="screen">
+                <p class="screen-name">Kairo</p>
+                <p class="bubble">Hay que <span data-to="task">entregar el reporte</span> de <span data-to="course">Redes</span> <span data-to="due">el viernes</span>, <span data-to="priority">es urgente</span></p>
+                <p class="reply">Listo, quedó para el viernes a las 23:59</p>
+              </div>
+            </div>
+            <div class="ticket">
+              <dl>
+                <div><dt>Actividad</dt><dd data-field="task">Entregar el reporte</dd></div>
+                <div><dt>Materia</dt><dd data-field="course">Redes</dd></div>
+                <div><dt>Vence</dt><dd data-field="due">Viernes, 23:59</dd></div>
+                <div><dt>Prioridad</dt><dd data-field="priority">Alta</dd></div>
+              </dl>
+              <div class="ticket-foot">
+                <span class="ticket-ask">¿La guardo así?</span>
+                <span class="ticket-done">
+                  <svg viewBox="0 0 32 32" width="28" height="28"><path d="M6 17l7 7L26 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  Guardada
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="facts">
+            <p>Gestor de actividades con bot de Telegram. Me encargué de la API.</p>
+            <ul>
+              <li>El modelo propone y el código resuelve materia y fechas: nada se guarda sin que confirmes</li>
+              <li>FastAPI con SQL directo, aislamiento por usuario y más de 330 pruebas automatizadas</li>
+            </ul>
+            <p class="links"><a href="https://github.com/Ilyavosky/kairo-backend">Ver el código</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="rastroaereo" data-theme="dark">
+        <div class="stage">
+          <canvas class="bleed" id="terrain-canvas" aria-hidden="true"></canvas>
+          <div class="head">
+            <h2 class="title">RastroAéreo</h2>
+            <p class="lede">Tres drones, 102 genes y una persona perdida en el monte.</p>
+          </div>
+          <div class="visual terrain-ui" aria-hidden="true">
+            <p class="found">Persona localizada</p>
+          </div>
+          <div class="facts">
+            <p>Algoritmo genético que planea búsquedas con drones, en equipo de dos.</p>
+            <ul>
+              <li>NSGA-II elige rutas, dron y cámara según detección, tiempo y energía</li>
+              <li>Ninguna ruta cruza una zona prohibida: si estorba, la rodea</li>
+            </ul>
+            <p class="links"><a href="https://rastreo-aereo-front.vercel.app">Abrir la app</a><a href="https://github.com/Ilyavosky/rastreo-aereo-back">Ver el código</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="safeit" data-theme="light">
+        <div class="stage">
+          <div class="head">
+            <h2 class="title">SafeIT</h2>
+            <p class="lede">Encuentra las fallas de tu dominio y te dice cuál arreglar primero.</p>
+          </div>
+          <div class="visual safeit">
+            <div class="rack" aria-hidden="true"><div class="rack-face"><img src="/src/media/rack.webp" width="820" height="820" alt="" /></div><div class="scan"></div></div>
+            <form class="risk">
+              <label for="cvss">Gravedad (CVSS) <output for="cvss" id="cvss-out"></output></label>
+              <input id="cvss" type="range" min="0" max="10" step="0.1" value="6.5" />
+              <label for="epss">Probabilidad de ataque (EPSS) <output for="epss" id="epss-out"></output></label>
+              <input id="epss" type="range" min="0" max="1" step="0.01" value="0.35" />
+              <label class="check"><input id="kev" type="checkbox" /> Ya se está explotando (CISA KEV)</label>
+              <p class="score"><span id="score">0</span><span>de 100, prioridad <b id="score-word"></b></span></p>
+            </form>
+          </div>
+          <div class="facts">
+            <p>Plataforma de seguridad web, en equipo de dos. Me encargué del backend.</p>
+            <ul>
+              <li>Escaneos asíncronos con Nmap y Nuclei, solo en dominios con propiedad verificada</li>
+              <li>Arquitectura hexagonal, MFA y más de 420 pruebas automatizadas</li>
+            </ul>
+            <p class="links"><a href="https://safeit.ilyacori.com">Abrir la app</a><a href="https://github.com/Ilyavosky/safeit-back">Ver el código</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="healthcare" data-theme="dark">
+        <div class="stage">
+          <img class="bleed corridor" src="/src/media/corridor.webp" width="2000" height="1130" loading="lazy" alt="" />
+          <canvas class="bleed" id="nodes-canvas" aria-hidden="true"></canvas>
+          <div class="head">
+            <h2 class="title">Healthcare</h2>
+            <p class="lede">El mismo resultado óptimo, revisando 35 veces menos opciones.</p>
+          </div>
+          <div class="visual nodes-ui">
+            <p class="count" aria-label="De 64,190 a 1,836 estados revisados"><span id="node-count" aria-hidden="true">64,190</span></p>
+            <p class="count-note" aria-hidden="true">Cada punto es un estado que revisa <b id="node-algo">Costo Uniforme</b></p>
+          </div>
+          <div class="facts">
+            <p>Decide qué médico atiende a quién en urgencias. Me encargué del backend, en equipo de dos.</p>
+            <ul>
+              <li>Heurística propia para A*, medida con 12 pacientes y 3 médicos</li>
+              <li>Minimiza la espera de más según los tiempos de triage Manchester</li>
+            </ul>
+            <p class="links"><a href="https://github.com/Ilyavosky/healthcare-backend">Ver el código</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter work" id="experiencia" data-theme="dark">
+        <div class="stage">
+          <div class="head">
+            <h2 class="title">Experiencia</h2>
+            <p class="lede">Un agente de IA que enseña idiomas y un sistema para el zoológico de Tuxtla.</p>
+          </div>
+        </div>
+        <div class="sheet" data-theme="paper">
+          <article class="job">
+            <header>
+              <h3>Kotoba, en RavanTech</h3>
+              <p>Backend y AI Developer<br />Estadía profesional, 2026</p>
+            </header>
+            <div>
+              <p class="job-lede">El agente pedagógico de una app para aprender idiomas conversando.</p>
+              <ul>
+                <li>Motor de decisión de 6 pasos que elige avanzar, mantener o corregir en cada turno, con registro auditable.</li>
+                <li>Transcripción de voz con Groq Whisper y control de capacidad: 150 de 150 solicitudes exitosas con 50 usuarios concurrentes.</li>
+                <li>Progreso del estudiante en Redis y Supabase, para retomar la lección exactamente donde quedó.</li>
+              </ul>
+              <p class="tech">Python, FastAPI, Supabase, Redis, Groq</p>
+            </div>
+          </article>
+          <article class="job">
+            <header>
+              <h3>Hugin &amp; Munin, para el ZOOMAT</h3>
+              <p>Backend y arquitectura<br />Desde 2024</p>
+            </header>
+            <div>
+              <p class="job-lede">El registro de especies y especímenes del zoológico, en un solo lugar.</p>
+              <ul>
+                <li>API REST en Kotlin y Ktor con arquitectura hexagonal.</li>
+                <li>Migración de los registros de Excel a PostgreSQL 17.</li>
+                <li>Despliegue en AWS EC2 con Docker.</li>
+              </ul>
+              <p class="tech">Kotlin, Ktor, Angular, PostgreSQL, AWS</p>
+            </div>
+          </article>
+
+          <div class="more">
+            <h3>Otros proyectos</h3>
+            <ul>
+              <li><b>GlamStock</b><span>Inventario para tiendas, con ventas concurrentes sin descuadres de stock</span><span>Node.js, PostgreSQL, AWS</span></li>
+              <li><b>GuitarShare</b><span>App Android para aprender guitarra, con datos locales y en la nube</span><span>Kotlin, Jetpack Compose, Firebase</span></li>
+              <li><b>Respuestas en WhatsApp</b><span>Atención automática de mensajes entrantes para negocios</span><span>n8n, WhatsApp Business API</span></li>
+              <li><b>Spotify Clone</b><span>Búsqueda en tiempo real sobre la API de Spotify</span><span>Angular, RxJS</span></li>
+            </ul>
+          </div>
+
+          <div class="skills">
+            <h3>Con qué trabajo</h3>
+            <dl>
+              <div><dt>Backend</dt><dd>Python, FastAPI, Kotlin, Ktor, Java, Node.js, Express, TypeScript</dd></div>
+              <div><dt>Datos</dt><dd>PostgreSQL, Supabase, MySQL, MongoDB, Redis, Firestore</dd></div>
+              <div><dt>IA</dt><dd>Agentes con ReAct y tool-calling, Groq, Gemini, Whisper, NSGA-II</dd></div>
+              <div><dt>Nube</dt><dd>Docker, AWS EC2 y RDS, Railway, Vercel, Nginx, GitHub Actions</dd></div>
+              <div><dt>Frontend</dt><dd>Angular, Next.js, React, Jetpack Compose</dd></div>
+              <div><dt>Calidad</dt><dd>pytest, Vitest, mypy, ruff, Postman</dd></div>
+            </dl>
+          </div>
+
+          <div class="study">
+            <h3>Formación</h3>
+            <p>Ingeniería en Tecnologías de la Información e Innovación Digital en la Universidad Politécnica de Chiapas. Termino en 2027.</p>
+            <p>Hablo español e inglés avanzado (B2/C1), con certificado para enseñarlo.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter contact" id="contacto" data-theme="dark">
+        <div class="stage">
+          <h2 class="contact-title">Hablemos</h2>
+          <div class="contact-body">
+            <p>Busco mi primer empleo como desarrollador backend. Estoy en Tuxtla Gutiérrez, Chiapas.</p>
+            <p class="contact-actions">
+              <a class="pill pill-solid pill-big" data-magnet href="mailto:ilyacortesruiz@gmail.com">ilyacortesruiz@gmail.com</a>
+              <a class="pill pill-line pill-big" data-magnet href="/Ilya_Cortes_Ruiz_CV.pdf" download>Descargar CV</a>
+            </p>
+            <p class="links"><a href="https://github.com/Ilyavosky">GitHub</a><a href="https://linkedin.com/in/ilya-cortes-ruiz">LinkedIn</a></p>
+            <p class="credits">Fotos de Unsplash y generadas con IA en Canva. Cielo: Digitized Sky Survey, STScI. Equipo del inicio renderizado en Blender.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
