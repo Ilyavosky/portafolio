@@ -19,7 +19,8 @@
     <header class="bar" data-adapt>
       <a class="bar-name" href="#inicio">Ilya Cortés <span>Ruiz</span></a>
       <nav class="bar-actions" aria-label="Acciones">
-        <button class="pill pill-line bar-index" type="button" aria-haspopup="dialog">Índice</button>
+        <button class="pill pill-line sound" type="button" data-sound aria-pressed="true" aria-label="Sonido" title="Sonido"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" /><path class="sound-on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /><path class="sound-off" d="M16 9.5l5 5M21 9.5l-5 5" /></svg></button>
+        <button class="pill pill-line bar-index" type="button" data-cue="swoosh" aria-haspopup="dialog">Índice</button>
         <a class="pill pill-line bar-cv" href="/Ilya_Cortes_Ruiz_CV.pdf" target="_blank" rel="noopener">Ver CV</a>
         <a class="pill pill-solid" href="mailto:ilyacortesruiz@gmail.com">Escribirme</a>
       </nav>
@@ -39,6 +40,7 @@
     </nav>
 
     <dialog class="menu" data-lenis-prevent aria-label="Índice">
+      <button class="pill pill-line sound menu-sound" type="button" data-sound aria-pressed="true" aria-label="Sonido"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" /><path class="sound-on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /><path class="sound-off" d="M16 9.5l5 5M21 9.5l-5 5" /></svg></button>
       <button class="pill pill-line menu-close" type="button">Cerrar</button>
       <ol class="menu-list"></ol>
     </dialog>
@@ -128,8 +130,8 @@
           </div>
           <div class="visual sky-ui">
             <div class="segmented" role="group" aria-label="Vista del cielo">
-              <button type="button" data-mode="blink" aria-pressed="true">Alternar épocas</button>
-              <button type="button" data-mode="diff" aria-pressed="false">Ver la diferencia</button>
+              <button type="button" data-cue="switch" data-mode="blink" aria-pressed="true">Alternar épocas</button>
+              <button type="button" data-cue="switch" data-mode="diff" aria-pressed="false">Ver la diferencia</button>
             </div>
             <p class="sky-status" role="status">Placa real de 1950</p>
           </div>

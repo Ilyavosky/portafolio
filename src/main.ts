@@ -14,6 +14,7 @@ import { initSafeit } from "./scenes/safeit";
 import { initSky } from "./scenes/sky";
 import { initStack } from "./scenes/stack";
 import { initTerrain } from "./scenes/terrain";
+import { initSound } from "./sound";
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, SplitText);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -30,6 +31,7 @@ initSafeit();
 initNodes();
 initContact();
 initMail();
+initSound();
 const openHash = initChrome();
 
 ScrollTrigger.refresh();

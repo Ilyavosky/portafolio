@@ -166,6 +166,23 @@ input {
   color: #fff;
 }
 
+.pill.sound {
+  justify-content: center;
+  width: 2.5rem;
+  padding: 0;
+}
+
+.sound[aria-pressed="true"] .sound-off,
+.sound[aria-pressed="false"] .sound-on {
+  display: none;
+}
+
+.menu .menu-sound {
+  position: absolute;
+  top: 1rem;
+  left: var(--gutter);
+}
+
 .pill-big {
   min-height: 3.5rem;
   padding: 0 1.75rem;
@@ -1733,7 +1750,8 @@ html:not(.js) .ticket-ask {
     padding-top: 4rem;
   }
 
-  .menu-close {
+  .menu-close,
+  .menu .menu-sound {
     top: 0.5rem;
   }
 
@@ -1808,6 +1826,12 @@ html:not(.js) .ticket-ask {
   }
 }
 
+@media (max-width: 480px) {
+  .bar .sound {
+    display: none;
+  }
+}
+
 @media (max-width: 350px) {
   .bar-name {
     font-size: 0.9375rem;
@@ -1844,6 +1868,10 @@ html:not(.js) .ticket-ask {
   .pill,
   .segmented button {
     min-height: 2.75rem;
+  }
+
+  .pill.sound {
+    width: 2.75rem;
   }
 }
 

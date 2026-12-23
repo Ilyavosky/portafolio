@@ -1,6 +1,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { hush, scrollSound } from "./sound";
 import { $, $$, reduced } from "./util";
 
 export function initChrome() {
@@ -26,6 +27,7 @@ export function initChrome() {
   const goTo = (hash: string, immediate = false) => {
     const chapter = chapters.find((c) => `#${c.id}` === hash);
     if (!chapter) return false;
+    hush(1700);
     const target = Math.min(settledAt(chapter), document.documentElement.scrollHeight - innerHeight);
     if (lenis && !immediate) lenis.scrollTo(target, { duration: 1.4, lock: true });
     else if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
@@ -62,12 +64,15 @@ export function initChrome() {
   };
 
   const surfaces = $$("[data-adapt]");
+  let heard = "";
   const adapt = () => {
     for (const surface of surfaces) {
       const box = surface.getBoundingClientRect();
       surface.dataset.on = themeAt(box.top + box.height / 2);
     }
     const current = at(innerHeight * 0.5).id;
+    if (heard && heard !== current) scrollSound("whoosh", { volume: 0.7 });
+    heard = current;
     for (const link of links) {
       if (link.hash === `#${current}`) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
@@ -85,6 +90,7 @@ export function initChrome() {
   addEventListener("scroll", remember, { passive: true });
   ScrollTrigger.addEventListener("refresh", () => {
     if (innerWidth === layoutWidth) return;
+    hush(600);
     layoutWidth = innerWidth;
     const { chapter, progress } = place;
     const target = chapter.getBoundingClientRect().top + scrollY + progress * (chapter.offsetHeight - innerHeight);

@@ -1,3 +1,4 @@
+import { sound } from "./sound";
 import { $, $$ } from "./util";
 
 const ADDRESS = "ilyacortesruiz@gmail.com";
@@ -20,6 +21,7 @@ export function initMail() {
     try {
       await navigator.clipboard.writeText(ADDRESS);
       copy.textContent = "Dirección copiada";
+      sound("success");
     } catch {
       copy.textContent = "Selecciona la dirección de arriba y cópiala";
     }
