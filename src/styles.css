@@ -240,6 +240,59 @@ input {
   text-decoration: none;
 }
 
+.mail {
+  width: min(24rem, 100vw - 2 * var(--gutter));
+  padding: 1.75rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: #fff;
+  color: #000;
+}
+
+.mail::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.mail h2 {
+  font-size: 1.75rem;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.mail p {
+  margin-top: 0.5rem;
+  user-select: all;
+}
+
+.mail ul {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.mail .pill {
+  justify-content: center;
+  width: 100%;
+  min-height: 2.75rem;
+}
+
+.mail .pill:hover {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
+
+.mail-close {
+  display: block;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 main {
   isolation: isolate;
 }

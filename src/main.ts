@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { initChrome } from "./chrome";
 import { initEdges } from "./edges";
+import { initMail } from "./mail";
 import { initContact } from "./scenes/contact";
 import { initKairo } from "./scenes/kairo";
 import { initMemento } from "./scenes/memento";
@@ -28,6 +29,7 @@ initTerrain();
 initSafeit();
 initNodes();
 initContact();
+initMail();
 const openHash = initChrome();
 
 ScrollTrigger.refresh();
