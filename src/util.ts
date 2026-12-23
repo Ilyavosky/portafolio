@@ -9,6 +9,20 @@ export const $$ = <T extends Element = HTMLElement>(selector: string, root: Pare
 
 export const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+export const compact = matchMedia("(max-width: 1023px), (max-aspect-ratio: 1/1), (max-height: 540px)");
+export const sideways = matchMedia("(max-height: 540px) and (min-aspect-ratio: 1/1)");
+
+export function openArea(id: string) {
+  const stage = $(`#${id} .stage`);
+  const head = $(".head", stage);
+  const facts = $(".facts", stage);
+  if (sideways.matches) {
+    const left = facts.offsetLeft + facts.offsetWidth;
+    return { x: (left + stage.clientWidth) / 2, top: 60, bottom: facts.offsetTop + facts.offsetHeight };
+  }
+  return { x: stage.clientWidth * 0.55, top: head.offsetTop + head.offsetHeight, bottom: facts.offsetTop };
+}
+
 export function random(seed: number) {
   let state = seed;
   return () => {
