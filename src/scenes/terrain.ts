@@ -1,6 +1,7 @@
 import aerial from "../media/aerial.webp";
 import droneImage from "../media/drone.webp";
 import { gsap } from "gsap";
+import { score } from "../sound";
 import { $, chapterTimeline, compact, openArea, reduced, whileVisible } from "../util";
 
 type Point = [number, number];
@@ -175,6 +176,7 @@ export function initTerrain() {
     .to(state, { found: 1, duration: 0.3 }, 3.05)
     .fromTo(".found", { autoAlpha: 0, x: -12 }, { autoAlpha: 1, x: 0, duration: 0.2 }, 3.15)
     .to({}, { duration: 0.35 });
+  score(timeline, [[3.1, "ping"]]);
   if (reduced) timeline.progress(1);
   gsap.set(".found", { transformOrigin: "0% 50%" });
 }

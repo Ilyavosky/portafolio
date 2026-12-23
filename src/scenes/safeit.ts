@@ -1,5 +1,6 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { scrollSound, sound } from "../sound";
 import { $, reduced } from "../util";
 
 const MARKS = [
@@ -34,6 +35,7 @@ export function initSafeit() {
     marks.forEach((mark, i) => {
       sweep.fromTo(mark, { autoAlpha: 0, scale: 2.4 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 0.18 + MARKS[i][1] * 1.12);
     });
+    [...new Set(MARKS.map(([, y]) => y))].forEach((y, i) => sweep.call(() => scrollSound("warning", { volume: 0.35, pitch: -i * 2 }), [], 0.2 + y * 1.12));
     gsap.set(marks, { autoAlpha: 0 });
     rack.addEventListener("click", () => sweep.restart());
     ScrollTrigger.create({
@@ -60,6 +62,10 @@ export function initSafeit() {
     });
   };
   [cvss, epss, kev].forEach((input) => input.addEventListener("input", update));
+  [cvss, epss].forEach((input) =>
+    input.addEventListener("input", () => sound("tick", { volume: 0.6, pitch: Math.round((+input.value / +input.max) * 12) - 6 })),
+  );
+  kev.addEventListener("change", () => sound(kev.checked ? "on" : "off"));
   $(".risk").addEventListener("submit", (event) => event.preventDefault());
   update();
 }

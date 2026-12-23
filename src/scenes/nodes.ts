@@ -1,3 +1,4 @@
+import { score } from "../sound";
 import { $, chapterTimeline, random, reduced, whileVisible } from "../util";
 
 const TOTAL = 64190;
@@ -86,6 +87,7 @@ export function initNodes() {
     .to({}, { duration: 1.1 })
     .to(state, { prune: 1, duration: 1.2, ease: "power1.inOut", onUpdate: () => void (dirty = true) })
     .to({}, { duration: 0.45 });
+  score(timeline, [[1.15, "glide"], [2.28, "ready"]]);
   if (reduced) state.prune = 1;
 
   whileVisible("healthcare", () => {

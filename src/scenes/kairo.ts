@@ -1,4 +1,5 @@
 import { gsap } from "gsap";
+import { score } from "../sound";
 import { $, $$, chapterTimeline, reduced } from "../util";
 
 function offset(element: HTMLElement, root: HTMLElement) {
@@ -56,6 +57,16 @@ export function initKairo() {
     .fromTo(check, { drawSVG: "0%" }, { drawSVG: "100%", duration: 0.3 }, 4.1)
     .fromTo(".reply", { scale: 0.7, opacity: 0, transformOrigin: "0% 100%" }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(1.6)" }, 4.35)
     .to({}, { duration: 0.3 });
+
+  score(timeline, [
+    [0.85, "bubble"],
+    [2.02, "tap"],
+    [2.44, "tap", { pitch: 2 }],
+    [2.86, "tap", { pitch: 4 }],
+    [3.28, "tap", { pitch: 7 }],
+    [4.15, "success"],
+    [4.45, "bubble", { volume: 0.6 }],
+  ]);
 
   gsap.set(".fly", { autoAlpha: 0 });
   if (reduced) timeline.progress(1);

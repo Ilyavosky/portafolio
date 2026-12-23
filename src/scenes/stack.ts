@@ -1,3 +1,4 @@
+import { score } from "../sound";
 import { $, $$, chapterTimeline, compact, reduced, sideways, whileVisible } from "../util";
 
 const FRAMES = 91;
@@ -93,6 +94,7 @@ export function initStack() {
       .to(caption, { autoAlpha: 0, y: -40, duration: 0.18 }, start + 0.78);
   });
   timeline.to(state, { u: 1, duration: 0.85 }, 5.35);
+  score(timeline, captions.map((_, i) => [1.4 + i, "latch", { pitch: 2 - i * 1.5 }]));
   if (reduced) captions.forEach((caption) => (caption.hidden = true));
 
   whileVisible("inicio", paint);

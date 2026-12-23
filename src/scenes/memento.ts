@@ -1,4 +1,5 @@
 import { gsap } from "gsap";
+import { score } from "../sound";
 import { $, $$, chapterTimeline, random, reduced } from "../util";
 
 const media = import.meta.glob<string>("../media/trip/*.webp", { eager: true, query: "?url", import: "default" });
@@ -107,5 +108,16 @@ export function initMemento() {
     if (i) timeline.to(frame, { opacity: 1, duration: 0.03 }, 4 + i * 0.1);
   });
   timeline.to({}, { duration: 0.2 });
+  score(timeline, [
+    [0.4, "thock", { volume: 0.5 }],
+    [0.65, "thock", { volume: 0.5, pitch: 2 }],
+    [0.9, "thock", { volume: 0.5, pitch: -1 }],
+    [1.4, "pop"],
+    [2, "pop", { pitch: 2 }],
+    [2.5, "pop", { pitch: 4 }],
+    [3.05, "pop", { pitch: 5 }],
+    [3.5, "pop", { pitch: 7 }],
+    [3.85, "complete"],
+  ]);
   if (reduced) timeline.progress(1);
 }

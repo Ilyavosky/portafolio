@@ -1,6 +1,7 @@
 import after from "../media/sky-1991.webp";
 import before from "../media/sky-1950.webp";
 import difference from "../media/sky-diff.webp";
+import { scrollSound, sound } from "../sound";
 import { $, $$, chapterTimeline, compact, openArea, reduced, sideways, whileVisible } from "../util";
 
 type Mode = "blink" | "diff";
@@ -82,8 +83,10 @@ export function initSky() {
     const y = event.clientY - box.top;
     if (STAR.map(place).some((p) => Math.hypot(x - p.x, y - p.y) < 44)) {
       foundAt = performance.now();
+      sound("sparkle");
       status.textContent = "Es la estrella de Barnard, la que más rápido cruza el cielo";
     } else if (foundAt < 0) {
+      sound("denied", { volume: 0.4 });
       status.textContent = "Esa no se movió. Busca una de las más brillantes";
     }
   });
@@ -135,7 +138,10 @@ export function initSky() {
     duration: 1,
     onUpdate() {
       const diff = timeline.progress() > 0.72;
-      if (diff !== wasDiff) setMode(diff ? "diff" : "blink");
+      if (diff !== wasDiff) {
+        setMode(diff ? "diff" : "blink");
+        scrollSound("switch", { volume: 0.5 });
+      }
       wasDiff = diff;
     },
   });
