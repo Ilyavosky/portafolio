@@ -70,7 +70,7 @@ export function initSound() {
 
   document.addEventListener("click", (event) => {
     const target = (event.target as Element).closest<HTMLElement>("a, button");
-    if (!target || target.matches("[data-sound]")) return;
+    if (!target || target.matches("[data-sound], [data-music]")) return;
     sound((target.dataset.cue as CueName) ?? "tap", { pan: panFor(target) });
   });
 
