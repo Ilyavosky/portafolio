@@ -23,6 +23,15 @@ export function openArea(id: string) {
   return { x: stage.clientWidth * 0.55, top: head.offsetTop + head.offsetHeight, bottom: facts.offsetTop };
 }
 
+export function closeOnBackdrop(dialog: HTMLDialogElement) {
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+    if (!inside) dialog.close();
+  });
+}
+
 export function random(seed: number) {
   let state = seed;
   return () => {
@@ -34,11 +43,13 @@ export function random(seed: number) {
 export function chapterTimeline(id: string) {
   const timeline = gsap.timeline({ defaults: { ease: "none" }, paused: reduced });
   if (!reduced) {
+    const sheet = $(`#${id} > .sheet`);
     ScrollTrigger.create({
       animation: timeline,
       trigger: `#${id}`,
       start: "top top",
-      end: "bottom bottom",
+      endTrigger: sheet ?? `#${id}`,
+      end: sheet ? "top bottom" : "bottom bottom",
       scrub: 0.4,
       invalidateOnRefresh: true,
     });

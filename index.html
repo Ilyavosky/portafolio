@@ -14,7 +14,7 @@
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <a class="skip" href="#memento">Saltar a los proyectos</a>
+    <a class="skip" href="#kotoba">Saltar a los proyectos</a>
 
     <header class="bar" data-adapt>
       <a class="bar-name" href="#inicio">Ilya Cortés <span>Ruiz</span></a>
@@ -29,13 +29,15 @@
 
     <nav class="rail" data-adapt aria-label="Proyectos y secciones">
       <ol>
+        <li><a href="#kotoba">Kotoba</a></li>
+        <li><a href="#hugin-munin">Hugin &amp; Munin</a></li>
         <li><a href="#memento">Memento</a></li>
         <li><a href="#spectrahive">SpectraHive</a></li>
         <li><a href="#kairo">Kairo</a></li>
         <li><a href="#rastroaereo">RastroAéreo</a></li>
         <li><a href="#safeit">SafeIT</a></li>
         <li><a href="#healthcare">Healthcare</a></li>
-        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#trayectoria">Trayectoria</a></li>
         <li><a href="#sobre-mi">Sobre mí</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ol>
@@ -60,6 +62,335 @@
         <li><button class="pill pill-line mail-copy" type="button" aria-live="polite">Copiar dirección</button></li>
       </ul>
       <button class="mail-close" type="button">Cerrar</button>
+    </dialog>
+
+    <dialog class="detail" id="mas-memento" data-of="memento" aria-labelledby="mas-memento-titulo" data-lenis-prevent>
+      <header>
+        <button class="pill pill-line detail-close" type="button">Cerrar</button>
+        <h2 id="mas-memento-titulo">Memento</h2>
+        <p>Un espacio compartido para los recuerdos de un grupo, que termina en video.</p>
+      </header>
+      <div class="detail-body">
+        <dl class="meta">
+              <div><dt>Dónde</dt><dd>Deskathon 2026, del 10 al 12 de diciembre</dd></div>
+              <div><dt>Mi parte</dt><dd>Backend, en equipo</dd></div>
+              <div><dt>Código</dt><dd><a href="https://github.com/Ilyavosky/memento-backend">memento-backend</a></dd></div>
+            </dl>
+          <section class="part">
+            <h3>La idea</h3>
+            <div>
+              <p>Las fotos de un viaje quedan repartidas en el teléfono de cada quien. En Memento el grupo sube fotos, videos, audios y notas al mismo espacio, y el sistema arma un video con ellas.</p>
+            </div>
+          </section>
+          <section class="part">
+            <h3>De las fotos al video</h3>
+            <div>
+              <ol class="steps">
+                <li><b>Análisis</b><p>Curator describe cada archivo, mide su calidad y ubica el punto de interés.</p></li>
+                <li><b>Guion</b><p>Narrator escribe la historia, Composer se ocupa de la música y Designer arma el montaje.</p></li>
+                <li><b>Revisión</b><p>Reviewer comprueba duraciones y archivos con reglas de código, sin usar un modelo.</p></li>
+                <li><b>Render y entrega</b><p>Editor manda el montaje a Shotstack y el video vuelve al espacio del grupo.</p></li>
+              </ol>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Decisiones técnicas</h3>
+            <div>
+              <ul class="built">
+                <li><b>Una cola dentro de PostgreSQL</b><p>Cada etapa es un trabajo que se reintenta si falla, sin montar otro servicio.</p></li>
+                <li><b>Dos bases, cada una en lo suyo</b><p>PostgreSQL decide quién entra a cada espacio con Row Level Security. MongoDB guarda lo que producen los agentes, que cambia de forma.</p></li>
+                <li><b>Fallar sin perder el video</b><p>Si la música no se puede generar, el video sale sin ella.</p></li>
+              </ul>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Con qué</h3>
+            <div>
+              <p>Node.js 22, TypeScript, Express, zod, Gemini, Supabase, MongoDB, Cloudflare R2 y Shotstack.</p>
+            </div>
+          </section>
+      </div>
+    </dialog>
+
+    <dialog class="detail" id="mas-spectrahive" data-of="spectrahive" aria-labelledby="mas-spectrahive-titulo" data-lenis-prevent>
+      <header>
+        <button class="pill pill-line detail-close" type="button">Cerrar</button>
+        <h2 id="mas-spectrahive-titulo">SpectraHive</h2>
+        <p>Cualquier persona puede ayudar a encontrar objetos que se mueven en el cielo.</p>
+      </header>
+      <div class="detail-body">
+        <dl class="meta">
+              <div><dt>Dónde</dt><dd>NASA Space Apps 2026, en el reto de Planet X y SPHEREx</dd></div>
+              <div><dt>Mi parte</dt><dd>La base de datos, y el despliegue en AWS</dd></div>
+              <div><dt>Enlaces</dt><dd><a href="https://spectrahive.ilyacori.com">Abrir la app</a> y <a href="https://github.com/Ilyavosky/spectrahive-database">ver el código</a></dd></div>
+            </dl>
+          <section class="part">
+            <h3>La idea</h3>
+            <div>
+              <p>Una estrella lejana parece quieta. Un objeto cercano cambia de lugar entre una foto y otra tomada años después. La app muestra las dos y deja que el ojo humano note la diferencia.</p>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Cómo se usa</h3>
+            <div>
+              <ol class="steps">
+                <li><b>Eliges un cuadrante</b><p>Es un pedazo de cielo con dos imágenes de épocas distintas.</p></li>
+                <li><b>Comparas</b><p>Alternas entre las dos fotos o ves la resta, donde solo queda lo que cambió.</p></li>
+                <li><b>Reportas</b><p>Marcas el punto que se movió.</p></li>
+                <li><b>Se confirma</b><p>Cuando tres personas marcan lo mismo, la anomalía queda confirmada.</p></li>
+              </ol>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Decisiones técnicas</h3>
+            <div>
+              <ul class="built">
+                <li><b>Objetos de prueba</b><p>La base incluye cinco casos conocidos, como la estrella de Barnard, que se mueve unos 10 segundos de arco al año. Sirven para comprobar que el método funciona.</p></li>
+                <li><b>Coordenadas válidas</b><p>Si alguien pide una zona que no está registrada, la API responde que no existe.</p></li>
+                <li><b>Despliegue</b><p>Docker en AWS EC2, con Nginx y certificado de Let’s Encrypt.</p></li>
+              </ul>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Con qué</h3>
+            <div>
+              <p>PostgreSQL, Docker, Nginx y AWS EC2.</p>
+            </div>
+          </section>
+      </div>
+    </dialog>
+
+    <dialog class="detail" id="mas-kairo" data-of="kairo" aria-labelledby="mas-kairo-titulo" data-lenis-prevent>
+      <header>
+        <button class="pill pill-line detail-close" type="button">Cerrar</button>
+        <h2 id="mas-kairo-titulo">Kairo</h2>
+        <p>Anotar una tarea debería tomar lo mismo que reenviar un mensaje.</p>
+      </header>
+      <div class="detail-body">
+        <dl class="meta">
+              <div><dt>Dónde</dt><dd>Materia de Base de Datos en la Nube, en equipo de tres</dd></div>
+              <div><dt>Mi parte</dt><dd>La API</dd></div>
+              <div><dt>Código</dt><dd><a href="https://github.com/Ilyavosky/kairo-backend">kairo-backend</a></dd></div>
+            </dl>
+          <section class="part">
+            <h3>El problema</h3>
+            <div>
+              <p>Un estudiante lleva de seis a ocho materias y cada profesor avisa por un canal distinto. Lo difícil no es organizar las tareas, es alcanzar a capturarlas.</p>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Del mensaje a la agenda</h3>
+            <div>
+              <ol class="steps">
+                <li><b>Reenvías el texto</b><p>Al bot de Telegram o en la app, tal como te llegó.</p></li>
+                <li><b>El modelo lo interpreta</b><p>Separa actividad, materia, fecha y prioridad.</p></li>
+                <li><b>El código comprueba</b><p>Busca la materia entre las tuyas y calcula la fecha. El modelo nunca inventa una materia que no existe.</p></li>
+                <li><b>Tú confirmas</b><p>Solo entonces se guarda, junto con el texto original y lo que corregiste.</p></li>
+              </ol>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Decisiones técnicas</h3>
+            <div>
+              <ul class="built">
+                <li><b>Si la IA falla, Kairo sigue</b><p>Cuando el proveedor no responde, aparece el formulario manual.</p></li>
+                <li><b>Datos separados</b><p>La base aplica Row Level Security en cada transacción y usa cuatro roles distintos.</p></li>
+                <li><b>Vincular Telegram</b><p>Con un código de ocho caracteres que sirve una vez y vence en diez minutos.</p></li>
+                <li><b>Resúmenes sin cifras inventadas</b><p>Si el texto generado trae un número que no está en los datos, se descarta.</p></li>
+              </ul>
+            </div>
+          </section>
+          <section class="part">
+            <h3>En números</h3>
+            <div>
+              <dl class="figures">
+                <div><dt>pruebas automatizadas</dt><dd>330+</dd></div>
+                <div><dt>tablas en PostgreSQL</dt><dd>19</dd></div>
+              </dl>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Con qué</h3>
+            <div>
+              <p>Python, FastAPI, psycopg con SQL directo, Supabase, Railway y la API de Telegram.</p>
+            </div>
+          </section>
+      </div>
+    </dialog>
+
+    <dialog class="detail" id="mas-rastroaereo" data-of="rastroaereo" aria-labelledby="mas-rastroaereo-titulo" data-lenis-prevent>
+      <header>
+        <button class="pill pill-line detail-close" type="button">Cerrar</button>
+        <h2 id="mas-rastroaereo-titulo">RastroAéreo</h2>
+        <p>Planea una búsqueda con drones cuando cada minuto cuenta.</p>
+      </header>
+      <div class="detail-body">
+        <dl class="meta">
+              <div><dt>Dónde</dt><dd>Materia de Inteligencia Artificial, en equipo de dos</dd></div>
+              <div><dt>Código</dt><dd><a href="https://github.com/Ilyavosky/rastreo-aereo-back">rastreo-aereo-back</a></dd></div>
+            </dl>
+          <section class="part">
+            <h3>El problema</h3>
+            <div>
+              <p>En una zona de sierra o de bosque hay que repartir pocos drones en mucho terreno. Ver más, tardar menos y gastar menos batería son metas que chocan entre sí.</p>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Cómo encuentra un plan</h3>
+            <div>
+              <ol class="steps">
+                <li><b>Propone planes al azar</b><p>Cada plan dice por dónde vuela cada dron y qué modelo y qué cámara lleva. Con tres drones y ocho puntos son 102 valores.</p></li>
+                <li><b>Los califica</b><p>Mide la probabilidad de encontrar a la persona, el tiempo de la misión y la energía.</p></li>
+                <li><b>Combina los mejores</b><p>NSGA-II cruza y muta los planes que mejor equilibran las tres metas, generación tras generación.</p></li>
+                <li><b>Entrega opciones</b><p>No hay un único ganador: quien coordina elige entre varios planes buenos.</p></li>
+              </ol>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Restricciones reales</h3>
+            <div>
+              <ul class="built">
+                <li><b>Batería de regreso</b><p>Todos los drones guardan reserva para volver.</p></li>
+                <li><b>Zonas prohibidas</b><p>Las rutas las rodean. En 20 corridas de prueba no hubo un solo cruce.</p></li>
+                <li><b>Equipo que existe</b><p>El catálogo tiene 23 drones, 6 cámaras y 23 perfiles de persona.</p></li>
+              </ul>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Comparado con barrer en cuadrícula</h3>
+            <div>
+              <dl class="figures">
+                <div><dt>de misión, contra 5.88 de la cuadrícula</dt><dd>3.24 min</dd></div>
+                <div><dt>de energía, contra 28.6</dt><dd>19.5 Wh</dd></div>
+              </dl>
+              <p>Son datos de un ejemplo en el que ambos métodos logran la misma detección, 63.75%. La ventaja está en llegar a ella con menos tiempo y batería.</p>
+              <p>El sistema tiene 80 pruebas automatizadas y se probó con hasta 1,000 drones.</p>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Con qué</h3>
+            <div>
+              <p>Python, FastAPI, pymoo, NumPy, SciPy, PostgreSQL y Docker.</p>
+            </div>
+          </section>
+      </div>
+    </dialog>
+
+    <dialog class="detail" id="mas-safeit" data-of="safeit" aria-labelledby="mas-safeit-titulo" data-lenis-prevent>
+      <header>
+        <button class="pill pill-line detail-close" type="button">Cerrar</button>
+        <h2 id="mas-safeit-titulo">SafeIT</h2>
+        <p>Revisa la seguridad de un sitio web y explica qué arreglar primero.</p>
+      </header>
+      <div class="detail-body">
+        <dl class="meta">
+              <div><dt>Dónde</dt><dd>Materia de seguridad informática, en equipo de dos</dd></div>
+              <div><dt>Mi parte</dt><dd>El backend</dd></div>
+              <div><dt>Código</dt><dd><a href="https://github.com/Ilyavosky/safeit-back">safeit-back</a></dd></div>
+            </dl>
+          <section class="part">
+            <h3>El problema</h3>
+            <div>
+              <p>Un escáner puede devolver cientos de hallazgos. Sin un orden, es difícil saber cuál es urgente. SafeIT los cruza con datos públicos de vulnerabilidades y entrega un reporte priorizado.</p>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Cómo funciona</h3>
+            <div>
+              <ol class="steps">
+                <li><b>Demuestras que el sitio es tuyo</b><p>Con un registro DNS o un archivo. Sin eso no se escanea nada.</p></li>
+                <li><b>Reconocimiento</b><p>Nmap, subfinder y httpx averiguan qué está expuesto.</p></li>
+                <li><b>Pruebas controladas</b><p>Nuclei y testssl buscan fallas conocidas.</p></li>
+                <li><b>Prioridad</b><p>Cada hallazgo se cruza con CVE, CVSS, EPSS y la lista de CISA de fallas que ya se están explotando.</p></li>
+              </ol>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Seguridad de la propia herramienta</h3>
+            <div>
+              <ul class="built">
+                <li><b>La IA tiene límites</b><p>Elige de una lista cerrada de herramientas y nunca ejecuta comandos.</p></li>
+                <li><b>Nada de lo escaneado es de confianza</b><p>Los resultados se tratan como datos, por si un sitio intenta darle instrucciones al modelo.</p></li>
+                <li><b>Bitácora que no se puede alterar</b><p>Cada registro lleva la huella del anterior. Si alguien cambia uno, se nota.</p></li>
+                <li><b>Acceso</b><p>Sesiones con rotación de tokens, segundo factor (TOTP) y roles.</p></li>
+              </ul>
+            </div>
+          </section>
+          <section class="part">
+            <h3>En números</h3>
+            <div>
+              <dl class="figures">
+                <div><dt>pruebas automatizadas</dt><dd>420+</dd></div>
+                <div><dt>tablas en PostgreSQL</dt><dd>16</dd></div>
+              </dl>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Con qué</h3>
+            <div>
+              <p>Python, FastAPI, Pydantic, Celery, Redis, PostgreSQL, Docker y GitHub Actions.</p>
+            </div>
+          </section>
+      </div>
+    </dialog>
+
+    <dialog class="detail" id="mas-healthcare" data-of="healthcare" aria-labelledby="mas-healthcare-titulo" data-lenis-prevent>
+      <header>
+        <button class="pill pill-line detail-close" type="button">Cerrar</button>
+        <h2 id="mas-healthcare-titulo">Healthcare</h2>
+        <p>Decide qué médico atiende a quién para que nadie espere de más.</p>
+      </header>
+      <div class="detail-body">
+        <dl class="meta">
+              <div><dt>Dónde</dt><dd>Materia de Fundamentos de IA, en equipo de dos</dd></div>
+              <div><dt>Mi parte</dt><dd>El backend</dd></div>
+              <div><dt>Código</dt><dd><a href="https://github.com/Ilyavosky/healthcare-backend">healthcare-backend</a></dd></div>
+            </dl>
+          <section class="part">
+            <h3>El problema</h3>
+            <div>
+              <p>En urgencias el triage Manchester da a cada paciente un tiempo máximo de espera, de 0 a 240 minutos según su gravedad. Con varios médicos y muchos pacientes, atender solo por orden de gravedad no siempre es lo mejor para el conjunto.</p>
+              <p>En uno de los ejemplos, seguir ese orden tiene un costo de 140 y el plan óptimo baja a 40.</p>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Cómo decide</h3>
+            <div>
+              <ol class="steps">
+                <li><b>Cada plan tiene un costo</b><p>Cuenta los minutos que alguien espera de más. Los casos graves pesan hasta 16 veces más.</p></li>
+                <li><b>Costo Uniforme</b><p>Encuentra el mejor plan revisando casi todas las opciones.</p></li>
+                <li><b>A*</b><p>Llega al mismo resultado con una heurística propia, que estima cuánto falta y evita caminos inútiles.</p></li>
+              </ol>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Decisiones técnicas</h3>
+            <div>
+              <ul class="built">
+                <li><b>Una regla que no se negocia</b><p>Los pacientes de nivel 1 van primero, aunque el cálculo diga otra cosa.</p></li>
+                <li><b>Sin límite de tamaño</b><p>Con muchos pacientes usa una versión de A* con tiempo límite, que da un buen plan aunque no asegure el óptimo.</p></li>
+                <li><b>Comprobado aparte</b><p>Los resultados se comparan con un programa independiente que prueba todas las combinaciones.</p></li>
+              </ul>
+            </div>
+          </section>
+          <section class="part">
+            <h3>En números</h3>
+            <div>
+              <dl class="figures">
+                <div><dt>opciones revisa Costo Uniforme con 12 pacientes y 3 médicos</dt><dd>64,190</dd></div>
+                <div><dt>revisa A* para llegar al mismo plan</dt><dd>1,836</dd></div>
+                <div><dt>pruebas automatizadas</dt><dd>2,119</dd></div>
+                <div><dt>solicitudes en la colección de Postman</dt><dd>170</dd></div>
+              </dl>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Con qué</h3>
+            <div>
+              <p>Python, FastAPI y Supabase.</p>
+            </div>
+          </section>
+      </div>
     </dialog>
 
     <main>
@@ -95,6 +426,236 @@
         </div>
       </section>
 
+      <section class="chapter deep" id="kotoba" data-theme="dark">
+        <div class="stage">
+          <div class="head">
+            <h2 class="title">Kotoba</h2>
+            <p class="lede">Un profesor de idiomas que escucha, corrige y decide cuándo avanzas.</p>
+          </div>
+          <div class="visual kotoba" aria-hidden="true">
+            <div class="booth">
+              <img src="/src/media/telefono.webp" width="843" height="1180" alt="" />
+              <div class="lcd">
+                <p>Paso 3 de 6<br />Te escucho</p>
+                <p>Paso 3 de 6<br />Un turno más</p>
+                <p>Paso 3 de 6<br />Corregir</p>
+                <p>Paso 4 de 6<br />Avanzaste</p>
+              </div>
+            </div>
+            <div class="talk">
+              <div class="wave"></div>
+              <ol class="turns">
+                <li><p class="say">I went to the market.</p><p class="answer">¡Bien! ¿Y qué compraste?</p><p class="verdict"><b>Mantener.</b> Salió bien, falta confirmarlo.</p></li>
+                <li><p class="say">I buy some mangos.</p><p class="answer">Casi. Ya pasó, así que es <i>bought</i>.</p><p class="verdict"><b>Corregir.</b> Error de tiempo verbal.</p></li>
+                <li><p class="say">I bought some mangos.</p><p class="answer">Eso es. Vamos a lo que sigue.</p><p class="verdict"><b>Avanzar.</b> Pasa al paso 4.</p></li>
+              </ol>
+            </div>
+          </div>
+          <div class="facts">
+            <p>Backend y AI Developer en RavanTech, de mayo a agosto de 2026.</p>
+            <ul>
+              <li>El alumno habla y la API contesta con voz, después de decidir qué le conviene practicar</li>
+              <li>Con 50 usuarios al mismo tiempo respondió 150 de 150 solicitudes</li>
+            </ul>
+            <p class="links"><a href="#kotoba-detalle">Ver qué construí</a></p>
+          </div>
+        </div>
+        <div class="sheet" id="kotoba-detalle">
+          <div class="intro">
+            <p class="intro-text">Kotoba es una app para aprender inglés y mandarín conversando. Yo hice la parte que escucha al alumno y decide qué sigue.</p>
+            <dl class="meta">
+              <div><dt>Empresa</dt><dd>RavanTech</dd></div>
+              <div><dt>Puesto</dt><dd>Backend y AI Developer</dd></div>
+              <div><dt>Periodo</dt><dd>Mayo a agosto de 2026, 16 semanas de estadía profesional</dd></div>
+              <div><dt>Equipo</dt><dd>Con un desarrollador móvil y uno de IA y voz</dd></div>
+            </dl>
+          </div>
+          <section class="part">
+            <h3>El reto</h3>
+            <div>
+              <p>La app es para hispanohablantes. El agente conversa por voz y tiene que resolver solo lo que un maestro hace sin pensarlo: cuándo corregir, cuándo pedir otro intento y cuándo pasar a lo siguiente.</p>
+              <p>El método de enseñanza se definió con un docente de idiomas certificado. Antes de cada sprint acordábamos los contratos de la API, y así la app, la voz y el backend avanzaban en paralelo.</p>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Qué pasa cuando el alumno habla</h3>
+            <div>
+              <ol class="steps">
+                <li><b>Llega el audio</b><p>La app manda la voz junto con la sesión del alumno, y la API comprueba quién es.</p></li>
+                <li><b>Se recupera la lección</b><p>Redis devuelve en qué paso va y qué se ha dicho hasta ese momento.</p></li>
+                <li><b>La voz se vuelve texto</b><p>Whisper, corriendo en Groq, la transcribe.</p></li>
+                <li><b>El agente razona</b><p>Un modelo de lenguaje propone cómo responder y explica por qué, en un formato que el código puede revisar.</p></li>
+                <li><b>El motor decide</b><p>Aquí mandan reglas fijas, no el modelo: el alumno se queda en el paso o avanza.</p></li>
+                <li><b>La respuesta suena</b><p>El texto se convierte en voz y el turno queda guardado.</p></li>
+              </ol>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Lo que construí</h3>
+            <div>
+              <ul class="built">
+                <li><b>Motor de decisión</b><p>Cada lección tiene seis pasos. Con un error, el alumno se queda y recibe la corrección. Para avanzar necesita al menos dos turnos en el paso y que el último salga limpio.</p></li>
+                <li><b>Registro de decisiones</b><p>Queda anotado qué se decidió, en qué paso y por qué error. Si ese registro falla, la conversación continúa.</p></li>
+                <li><b>Memoria del estudiante</b><p>El avance se guarda en Redis y en Supabase a la vez. Quien cierra la app a media lección regresa justo ahí.</p></li>
+                <li><b>Módulos y lecciones</b><p>Al terminar una lección, la API ya sabe cuál sigue. Lo agregué sin cambiar nada en la app móvil.</p></li>
+                <li><b>Cuentas y permisos</b><p>Sesiones con JWT y Row Level Security en la base, para que nadie lea el progreso de otra persona. Quedó dos días antes de lo planeado.</p></li>
+                <li><b>Protección contra saturación</b><p>Límite de solicitudes por persona, tope de 5 MB por audio y un aviso claro cuando el servicio está lleno, en vez de caerse.</p></li>
+                <li><b>Telemetría de la beta</b><p>Un punto de entrada para los datos de uso que manda la app durante la beta cerrada.</p></li>
+                <li><b>Investigación previa</b><p>Antes de programar estudié cómo deciden los sistemas de tutoría: ITS, BKT y aprendizaje por refuerzo.</p></li>
+              </ul>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Cómo salió</h3>
+            <div>
+              <dl class="figures">
+                <div><dt>solicitudes exitosas en la prueba de carga, con 50 usuarios al mismo tiempo</dt><dd>150/150</dd></div>
+                <div><dt>o menos tardó el 95% de esas respuestas</dt><dd>5.4 s</dd></div>
+                <div><dt>pruebas automatizadas, todas en verde</dt><dd>48</dd></div>
+                <div><dt>antes de la fecha quedó listo el endpoint de conversación</dt><dd>6 días</dd></div>
+              </dl>
+              <p>El servicio está desplegado en Railway y la app en Flutter lo usó en la beta.</p>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Con qué lo hice</h3>
+            <div>
+              <p>Python, FastAPI, Pydantic, Supabase (PostgreSQL), Redis, Groq, Railway, pytest, ruff y mypy.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="chapter deep" id="hugin-munin" data-theme="light">
+        <div class="stage">
+          <div class="head">
+            <h2 class="title">Hugin <br />&amp; Munin</h2>
+            <p class="lede">Cada animal del zoológico, con su historia completa.</p>
+          </div>
+          <div class="visual hugin" aria-hidden="true">
+            <div class="macaw"><img src="/src/media/guacamaya.jpg" width="1200" height="798" alt="" /></div>
+            <div class="board">
+              <img src="/src/media/tabla.webp" width="737" height="1083" alt="" />
+              <div class="page">
+                <p class="page-top"><span>Ficha de espécimen</span><span>Ejemplo</span></p>
+                <p class="page-name">Guacamaya roja</p>
+                <p class="page-latin"><i>Ara macao</i></p>
+                <dl>
+                  <div><dt>Origen</dt><dd><span class="ink">Rescate</span></dd></div>
+                  <div><dt>Ubicación actual</dt><dd><span class="ink was">Cuarentena</span> <span class="ink">Exhibición</span></dd></div>
+                  <div><dt>Reporte clínico</dt><dd><span class="ink">Sana, buen peso</span></dd></div>
+                </dl>
+              </div>
+              <img class="clip" src="/src/media/pinza.webp" width="737" height="232" alt="" />
+            </div>
+            <ol class="story-line">
+              <li><b>Alta.</b> Llega por rescate y recibe su ficha</li>
+              <li><b>Cuarentena.</b> Queda anotado dónde está</li>
+              <li><b>Reporte clínico.</b> Lo escribe el veterinario</li>
+              <li><b>Exhibición.</b> Cambia de ubicación</li>
+            </ol>
+          </div>
+          <div class="facts">
+            <p>Backend y arquitectura de software para el ZooMAT, en equipo. Desde 2024.</p>
+            <ul>
+              <li>26 tablas siguen a cada ejemplar desde que llega hasta que se va</li>
+              <li>5 roles y 32 permisos: cada quien hace solo lo que le toca</li>
+            </ul>
+            <p class="links"><a href="#hugin-detalle">Ver qué construí</a><a href="https://github.com/Ilyavosky/hugin_munin_ng">Ver el código</a></p>
+          </div>
+        </div>
+        <div class="sheet" id="hugin-detalle">
+          <div class="intro">
+            <p class="intro-text">El sistema de registros del ZooMAT. Guarda la vida de cada animal en un solo lugar, desde su llegada hasta su salida.</p>
+            <dl class="meta">
+              <div><dt>Para</dt><dd>Zoológico Miguel Álvarez del Toro, en Tuxtla Gutiérrez</dd></div>
+              <div><dt>Puesto</dt><dd>Backend y arquitectura de software</dd></div>
+              <div><dt>Periodo</dt><dd>Desde 2024</dd></div>
+              <div><dt>Equipo</dt><dd>Cinco personas en la primera versión</dd></div>
+            </dl>
+          </div>
+          <section class="part">
+            <h3>El problema</h3>
+            <div>
+              <p>Los registros vivían en archivos de Excel separados. Los expedientes se perdían y saber cuántas especies y cuántos ejemplares había costaba trabajo.</p>
+              <p>El nombre viene de los cuervos de Odín, Pensamiento y Memoria, que recorrían el mundo y volvían a contarle lo que habían visto.</p>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Dos versiones</h3>
+            <div>
+              <ul class="built">
+                <li><b>La primera</b><p>Java con Javalin, MySQL y páginas en HTML, CSS y JavaScript.</p></li>
+                <li><b>La segunda</b><p>La reescribimos en Kotlin con Ktor, PostgreSQL 17 y Angular 20. Con arquitectura hexagonal, las reglas del zoológico no dependen del framework ni de la base de datos.</p></li>
+              </ul>
+            </div>
+          </section>
+          <section class="part">
+            <h3>La vida de un animal en el sistema</h3>
+            <div>
+              <ol class="steps">
+                <li><b>Alta</b><p>Se registra con uno de siete orígenes, como donación, rescate, decomiso o intercambio con otro zoológico.</p></li>
+                <li><b>Ubicación</b><p>Puede estar en exhibición, guardería, cuarentena o el área externa. La base no permite dos ubicaciones actuales.</p></li>
+                <li><b>Reportes</b><p>Clínicos, conductuales, alimenticios, de traslado y de defunción. Si alguien intenta repetir el de defunción, la base lo rechaza.</p></li>
+                <li><b>Baja</b><p>Hay siete causas, como liberación, préstamo o entrega a PROFEPA. Al registrarla, el ejemplar se desactiva solo.</p></li>
+              </ol>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Lo que hice</h3>
+            <div>
+              <ul class="built">
+                <li><b>La estructura del backend</b><p>El esqueleto hexagonal, la conexión a la base, sus tablas y un manejo de errores igual para todo el sistema.</p></li>
+                <li><b>Roles y permisos</b><p>Cada solicitud se revisa antes de ejecutarse. Si falta un permiso, la respuesta dice cuál.</p></li>
+                <li><b>Reportes clínicos y conductuales</b><p>Completos, desde la tabla hasta la ruta de la API.</p></li>
+                <li><b>Pantallas en Angular</b><p>Formularios de alta y baja, la lista de registros y el historial de reportes con su detalle y edición.</p></li>
+                <li><b>Migración y despliegue</b><p>Los registros pasaron de Excel a PostgreSQL, y el sistema se desplegó en AWS EC2 con Docker.</p></li>
+              </ul>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Quién puede hacer qué</h3>
+            <div>
+              <p>Son los permisos reales del sistema. Elige un rol.</p>
+              <div class="roles" role="group" aria-label="Rol">
+                <button class="pill pill-line" type="button" data-cue="switch" data-role="admin" aria-pressed="true">Administrador</button>
+                <button class="pill pill-line" type="button" data-cue="switch" data-role="biologo" aria-pressed="false">Biólogo</button>
+                <button class="pill pill-line" type="button" data-cue="switch" data-role="veterinario" aria-pressed="false">Veterinario</button>
+                <button class="pill pill-line" type="button" data-cue="switch" data-role="patologo" aria-pressed="false">Patólogo</button>
+                <button class="pill pill-line" type="button" data-cue="switch" data-role="cuidador" aria-pressed="false">Cuidador</button>
+              </div>
+              <p class="permit-count" role="status">El administrador tiene los 32 permisos.</p>
+              <ul class="permits">
+                  <li><b>Altas</b><ul><li data-permit="1">Registrar</li><li data-permit="2">Editar</li><li data-permit="3">Ver</li></ul></li>
+                  <li><b>Bajas</b><ul><li data-permit="4">Registrar</li><li data-permit="5">Editar</li><li data-permit="6">Eliminar</li><li data-permit="7">Ver</li></ul></li>
+                  <li><b>Reporte clínico</b><ul><li data-permit="8">Generar</li><li data-permit="9">Editar</li><li data-permit="10">Eliminar</li><li data-permit="11">Ver</li><li data-permit="12">Descargar</li></ul></li>
+                  <li><b>Reporte conductual</b><ul><li data-permit="13">Generar</li><li data-permit="14">Editar</li><li data-permit="15">Eliminar</li><li data-permit="16">Ver</li><li data-permit="17">Descargar</li></ul></li>
+                  <li><b>Reporte alimenticio</b><ul><li data-permit="18">Generar</li><li data-permit="19">Editar</li><li data-permit="20">Eliminar</li><li data-permit="21">Ver</li><li data-permit="22">Descargar</li></ul></li>
+                  <li><b>Reporte de defunción</b><ul><li data-permit="23">Generar</li><li data-permit="24">Editar</li><li data-permit="25">Eliminar</li><li data-permit="26">Ver</li><li data-permit="27">Descargar</li></ul></li>
+                  <li><b>Reporte de traslado</b><ul><li data-permit="28">Generar</li><li data-permit="29">Editar</li><li data-permit="30">Eliminar</li><li data-permit="31">Ver</li><li data-permit="32">Descargar</li></ul></li>
+              </ul>
+            </div>
+          </section>
+          <section class="part">
+            <h3>El tamaño</h3>
+            <div>
+              <dl class="figures">
+                <div><dt>tablas, que también cubren parentescos, dietas, hábitats y enriquecimiento</dt><dd>26</dd></div>
+                <div><dt>permisos repartidos entre 5 roles</dt><dd>32</dd></div>
+                <div><dt>tipos de reporte</dt><dd>5</dd></div>
+                <div><dt>orígenes de alta y 7 causas de baja</dt><dd>7</dd></div>
+              </dl>
+            </div>
+          </section>
+          <section class="part">
+            <h3>Con qué lo hicimos</h3>
+            <div>
+              <p>Kotlin, Ktor, Koin, Exposed, PostgreSQL 17, Angular 20, JWT, Docker y AWS EC2.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
       <section class="chapter" id="memento" data-theme="dark">
         <div class="stage">
           <div class="head">
@@ -121,7 +682,7 @@
               <li>Pipeline de agentes con Gemini sobre una cola de jobs en PostgreSQL con reintentos</li>
               <li>PostgreSQL con Row Level Security para accesos y MongoDB para los resultados de los agentes</li>
             </ul>
-            <p class="links"><a href="https://github.com/Ilyavosky/memento-backend">Ver el código</a></p>
+            <p class="links"><button type="button" data-cue="swoosh" data-more="memento" aria-haspopup="dialog">Conocer más</button><a href="https://github.com/Ilyavosky/memento-backend">Ver el código</a></p>
           </div>
         </div>
       </section>
@@ -146,7 +707,7 @@
               <li>Esquema en PostgreSQL: una anomalía se confirma con 3 votos coincidentes</li>
               <li>Validación de coordenadas y despliegue en AWS EC2 con Docker, Nginx y TLS</li>
             </ul>
-            <p class="links"><a href="https://spectrahive.ilyacori.com">Abrir la app</a><a href="https://github.com/Ilyavosky/spectrahive-database">Ver el código</a></p>
+            <p class="links"><button type="button" data-cue="swoosh" data-more="spectrahive" aria-haspopup="dialog">Conocer más</button><a href="https://spectrahive.ilyacori.com">Abrir la app</a><a href="https://github.com/Ilyavosky/spectrahive-database">Ver el código</a></p>
           </div>
         </div>
       </section>
@@ -188,7 +749,7 @@
               <li>El modelo propone y el código resuelve materia y fechas: nada se guarda sin que confirmes</li>
               <li>FastAPI con SQL directo, aislamiento por usuario y más de 330 pruebas automatizadas</li>
             </ul>
-            <p class="links"><a href="https://github.com/Ilyavosky/kairo-backend">Ver el código</a></p>
+            <p class="links"><button type="button" data-cue="swoosh" data-more="kairo" aria-haspopup="dialog">Conocer más</button><a href="https://github.com/Ilyavosky/kairo-backend">Ver el código</a></p>
           </div>
         </div>
       </section>
@@ -209,7 +770,7 @@
               <li>NSGA-II elige rutas, dron y cámara según detección, tiempo y energía</li>
               <li>Ninguna ruta cruza una zona prohibida: si estorba, la rodea</li>
             </ul>
-            <p class="links"><a href="https://github.com/Ilyavosky/rastreo-aereo-back">Ver el código</a></p>
+            <p class="links"><button type="button" data-cue="swoosh" data-more="rastroaereo" aria-haspopup="dialog">Conocer más</button><a href="https://github.com/Ilyavosky/rastreo-aereo-back">Ver el código</a></p>
           </div>
         </div>
       </section>
@@ -237,7 +798,7 @@
               <li>Escaneos asíncronos con Nmap y Nuclei, solo en dominios con propiedad verificada</li>
               <li>Arquitectura hexagonal, MFA y más de 420 pruebas automatizadas</li>
             </ul>
-            <p class="links"><a href="https://github.com/Ilyavosky/safeit-back">Ver el código</a></p>
+            <p class="links"><button type="button" data-cue="swoosh" data-more="safeit" aria-haspopup="dialog">Conocer más</button><a href="https://github.com/Ilyavosky/safeit-back">Ver el código</a></p>
           </div>
         </div>
       </section>
@@ -260,50 +821,19 @@
               <li>Heurística propia para A*, medida con 12 pacientes y 3 médicos</li>
               <li>Minimiza la espera de más según los tiempos de triage Manchester</li>
             </ul>
-            <p class="links"><a href="https://github.com/Ilyavosky/healthcare-backend">Ver el código</a></p>
+            <p class="links"><button type="button" data-cue="swoosh" data-more="healthcare" aria-haspopup="dialog">Conocer más</button><a href="https://github.com/Ilyavosky/healthcare-backend">Ver el código</a></p>
           </div>
         </div>
       </section>
 
-      <section class="chapter work" id="experiencia" data-theme="dark">
+      <section class="chapter work" id="trayectoria" data-theme="dark">
         <div class="stage">
           <div class="head">
-            <h2 class="title">Experiencia</h2>
-            <p class="lede">Un agente de IA que enseña idiomas y un sistema para el zoológico de Tuxtla.</p>
+            <h2 class="title">Trayectoria</h2>
+            <p class="lede">Otros proyectos, las herramientas que uso y lo que estudio.</p>
           </div>
         </div>
         <div class="sheet" data-theme="paper">
-          <article class="job">
-            <header>
-              <h3>Kotoba, en RavanTech</h3>
-              <p>Backend y AI Developer<br />Estadía profesional, 2026</p>
-            </header>
-            <div>
-              <p class="job-lede">El agente pedagógico de una app para aprender idiomas conversando.</p>
-              <ul>
-                <li>Motor de decisión de 6 pasos que elige avanzar, mantener o corregir en cada turno, con registro auditable.</li>
-                <li>Transcripción de voz con Groq Whisper y control de capacidad: 150 de 150 solicitudes exitosas con 50 usuarios concurrentes.</li>
-                <li>Progreso del estudiante en Redis y Supabase, para retomar la lección exactamente donde quedó.</li>
-              </ul>
-              <p class="tech">Python, FastAPI, Supabase, Redis, Groq</p>
-            </div>
-          </article>
-          <article class="job">
-            <header>
-              <h3>Hugin &amp; Munin, para el ZOOMAT</h3>
-              <p>Backend y arquitectura<br />Desde 2024</p>
-            </header>
-            <div>
-              <p class="job-lede">El registro de especies y especímenes del zoológico, en un solo lugar.</p>
-              <ul>
-                <li>API REST en Kotlin y Ktor con arquitectura hexagonal.</li>
-                <li>Migración de los registros de Excel a PostgreSQL 17.</li>
-                <li>Despliegue en AWS EC2 con Docker.</li>
-              </ul>
-              <p class="tech">Kotlin, Ktor, Angular, PostgreSQL, AWS</p>
-            </div>
-          </article>
-
           <div class="more">
             <h3>Otros proyectos</h3>
             <ul>
@@ -413,7 +943,7 @@
               <a class="pill pill-line pill-big" data-magnet href="/Ilya_Cortes_Ruiz_CV.pdf" target="_blank" rel="noopener">Ver CV</a>
             </p>
             <p class="links"><a href="https://github.com/Ilyavosky">GitHub</a><a href="https://linkedin.com/in/ilya-cortes-ruiz">LinkedIn</a></p>
-            <p class="credits">Fotos de Unsplash y generadas con IA en Canva. Cielo: Digitized Sky Survey, STScI. Equipo del inicio renderizado en Blender. Objetos 3D: Poly Haven.</p>
+            <p class="credits">Fotos de Unsplash y generadas con IA en Canva. Cielo: Digitized Sky Survey, STScI. Equipo del inicio renderizado en Blender. Objetos 3D: Poly Haven. Guacamaya: Himarerme, Wikimedia Commons.</p>
           </div>
         </div>
       </section>

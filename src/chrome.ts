@@ -2,12 +2,11 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { hush, scrollSound } from "./sound";
-import { $, $$, reduced } from "./util";
+import { $, $$, closeOnBackdrop, reduced } from "./util";
 
 export function initChrome() {
   const chapters = $$(".chapter");
-  const sheet = $(".sheet");
-  const kit = $(".kit");
+  const papers = $$(".sheet, .kit");
   const links = $$<HTMLAnchorElement>(".rail a");
   const menu = $<HTMLDialogElement>(".menu");
 
@@ -27,9 +26,11 @@ export function initChrome() {
 
   const goTo = (hash: string, immediate = false) => {
     const chapter = chapters.find((c) => `#${c.id}` === hash);
-    if (!chapter) return false;
+    const sheet = papers.find((p) => p.id && `#${p.id}` === hash);
+    if (!chapter && !sheet) return false;
     hush(1700);
-    const target = Math.min(settledAt(chapter), document.documentElement.scrollHeight - innerHeight);
+    const place = chapter ? settledAt(chapter) : sheet!.getBoundingClientRect().top + scrollY;
+    const target = Math.min(place, document.documentElement.scrollHeight - innerHeight);
     if (lenis && !immediate) lenis.scrollTo(target, { duration: 1.4, lock: true });
     else if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
     else scrollTo(0, target);
@@ -44,7 +45,7 @@ export function initChrome() {
     event.preventDefault();
     history.replaceState(null, "", link.hash);
     if (menu.open) menu.close();
-    const heading = $(`${link.hash} :is(h1, h2)`);
+    const heading = $(`${link.hash} :is(h1, h2, h3)`);
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
     heading.style.outline = "none";
@@ -57,11 +58,23 @@ export function initChrome() {
   $(".menu-close").addEventListener("click", () => menu.close());
   menu.addEventListener("close", () => lenis?.start());
 
+  $$<HTMLButtonElement>("[data-more]").forEach((button) => {
+    const detail = $<HTMLDialogElement>(`#mas-${button.dataset.more}`);
+    button.addEventListener("click", () => {
+      detail.showModal();
+      detail.scrollTop = 0;
+      lenis?.stop();
+    });
+    $(".detail-close", detail).addEventListener("click", () => detail.close());
+    detail.addEventListener("close", () => lenis?.start());
+    closeOnBackdrop(detail);
+  });
+
   const at = (y: number) => chapters.find((c) => c.getBoundingClientRect().bottom + innerWidth * 0.028 > y) ?? chapters.at(-1)!;
   const themeAt = (y: number) => {
     const chapter = at(y);
-    if (chapter.contains(sheet) && sheet.getBoundingClientRect().top <= y) return "paper";
-    if (chapter.contains(kit) && kit.getBoundingClientRect().top <= y) return "kit";
+    const paper = papers.find((p) => chapter.contains(p));
+    if (paper && paper.getBoundingClientRect().top <= y) return paper.classList.contains("kit") ? "kit" : "paper";
     return chapter.dataset.theme!;
   };
 
@@ -106,7 +119,7 @@ export function initChrome() {
   if (!reduced) {
     gsap.fromTo(
       ".rail",
-      { scale: () => (innerHeight > 840 ? 1.4 : 1) },
+      { scale: () => (innerHeight > 980 ? 1.3 : 1) },
       { scale: 1, ease: "none", scrollTrigger: { trigger: "#inicio", start: "top top", end: "+=60%", scrub: true, invalidateOnRefresh: true } },
     );
     $$(".chapter:not(.hero) .title").forEach((title) => {

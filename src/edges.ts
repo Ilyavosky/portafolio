@@ -35,9 +35,9 @@ export function initEdges() {
   const chapters = $$(".chapter");
   chapters.slice(0, -1).forEach((chapter, i) => {
     const svg = edge(97 + i * 31);
-    if (chapter.classList.contains("work")) {
+    if (chapter.querySelector(".sheet")) {
       svg.style.setProperty("--ground", "#fff");
-      svg.style.setProperty("--rim", "#a9c2f5");
+      svg.style.setProperty("--rim", "var(--sheet-rim)");
     }
     chapter.append(svg);
     if (reduced) return;

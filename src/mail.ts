@@ -1,5 +1,5 @@
 import { sound } from "./sound";
-import { $, $$ } from "./util";
+import { $, $$, closeOnBackdrop } from "./util";
 
 const ADDRESS = "ilyacortesruiz@gmail.com";
 const COPY_LABEL = "Copiar dirección";
@@ -29,10 +29,5 @@ export function initMail() {
 
   $$("[data-mail]", dialog).forEach((link) => link.addEventListener("click", () => dialog.close()));
   $(".mail-close").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (event) => {
-    if (event.target !== dialog) return;
-    const box = dialog.getBoundingClientRect();
-    const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
-    if (!inside) dialog.close();
-  });
+  closeOnBackdrop(dialog);
 }
