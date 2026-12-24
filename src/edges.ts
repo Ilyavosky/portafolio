@@ -47,5 +47,5 @@ export function initEdges() {
       { scaleY: 1.25, ease: "none", scrollTrigger: { trigger: chapter, start: "bottom bottom", end: "bottom top", scrub: true } },
     );
   });
-  $$(".sheet").forEach((sheet) => sheet.append(edge(411, true)));
+  $$(".sheet, .kit").forEach((sheet) => sheet.append(edge(411, true)));
 }

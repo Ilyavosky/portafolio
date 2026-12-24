@@ -7,6 +7,7 @@ import { $, $$, reduced } from "./util";
 export function initChrome() {
   const chapters = $$(".chapter");
   const sheet = $(".sheet");
+  const kit = $(".kit");
   const links = $$<HTMLAnchorElement>(".rail a");
   const menu = $<HTMLDialogElement>(".menu");
 
@@ -60,6 +61,7 @@ export function initChrome() {
   const themeAt = (y: number) => {
     const chapter = at(y);
     if (chapter.contains(sheet) && sheet.getBoundingClientRect().top <= y) return "paper";
+    if (chapter.contains(kit) && kit.getBoundingClientRect().top <= y) return "kit";
     return chapter.dataset.theme!;
   };
 
