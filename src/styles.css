@@ -566,7 +566,13 @@ main {
   margin-top: -1.25rem;
   aspect-ratio: 843 / 1180;
   container-type: inline-size;
-  mask-image: linear-gradient(#000 82%, transparent);
+}
+
+.booth::after {
+  content: "";
+  position: absolute;
+  inset: 0 -1px -1px;
+  background: linear-gradient(transparent 82%, var(--ground) 99%);
 }
 
 .booth img,
@@ -696,7 +702,18 @@ main {
   height: calc(100% - 1.5rem);
   aspect-ratio: 737 / 1083;
   container-type: inline-size;
-  filter: drop-shadow(0 1.5rem 2rem rgb(20 60 10 / 0.35));
+}
+
+.board::before {
+  content: "";
+  position: absolute;
+  inset: 6% 2% 1%;
+  border-radius: 1rem;
+  box-shadow: 0 1.5rem 3rem rgb(20 60 10 / 0.4);
+}
+
+.board > img:first-child {
+  position: relative;
 }
 
 .page {
@@ -1433,6 +1450,10 @@ html:not(.js) .ticket-ask {
   gap: 1.75rem 2.5rem;
 }
 
+.figures:has(> :nth-child(3):last-child) {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .figures > div {
   display: flex;
   flex-direction: column-reverse;
@@ -2054,6 +2075,11 @@ html:not(.js) .kit-notes article {
     mask-image: linear-gradient(#000 calc(100cqh - 13.5rem), transparent calc(100cqh - 8.5rem));
   }
 
+  .booth::after,
+  .board::before {
+    display: none;
+  }
+
   .talk {
     width: 100%;
     max-width: none;
@@ -2087,7 +2113,6 @@ html:not(.js) .kit-notes article {
     right: 0;
     width: min(82cqw, 26rem);
     height: auto;
-    filter: none;
     mask-image: linear-gradient(#000 calc(100cqh - 5rem), transparent calc(100cqh - 2.5rem));
   }
 
@@ -2343,6 +2368,10 @@ html:not(.js) .kit-notes article {
   .built,
   .more li {
     grid-template-columns: 1fr;
+  }
+
+  .figures:has(> :nth-child(3):last-child) {
+    grid-template-columns: 1fr 1fr;
   }
 
   .part {

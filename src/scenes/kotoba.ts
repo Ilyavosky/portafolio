@@ -14,7 +14,9 @@ export function initKotoba() {
   const turns = $$(".turns > li").map((turn) => {
     const say = $(".say", turn);
     say.innerHTML = say.textContent!.split(" ").map((word) => `<span>${word}</span>`).join(" ");
-    return { turn, words: $$("span", say), answer: $(".answer", turn), verdict: $(".verdict", turn) };
+    const words = $$("span", say);
+    words.forEach((word) => (word.style.opacity = "0.18"));
+    return { turn, words, answer: $(".answer", turn), verdict: $(".verdict", turn) };
   });
   const screens = $$(".lcd p");
 
@@ -33,7 +35,7 @@ export function initKotoba() {
     if (i) timeline.to(screens[i], { autoAlpha: 0, duration: 0.02 }, start).to(screens[0], { autoAlpha: 1, duration: 0.02 }, start);
     timeline
       .to(bars, { scaleY: (n: number) => shape[n], duration: 0.08, stagger: 0.35 / BARS }, start)
-      .fromTo(words, { opacity: 0.18 }, { opacity: 1, duration: 0.06, stagger: 0.42 / words.length }, start + 0.04)
+      .to(words, { opacity: 1, duration: 0.06, stagger: 0.42 / words.length }, start + 0.04)
       .to(bars, { scaleY: 0.05, duration: 0.12 }, start + 0.55)
       .fromTo(answer, { autoAlpha: 0, x: 36 }, { autoAlpha: 1, x: 0, duration: 0.16, ease: "power2.out" }, start + 0.58)
       .fromTo(verdict, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.14, ease: "power2.out" }, start + 0.82)

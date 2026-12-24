@@ -498,7 +498,7 @@
                 <li><b>Registro de decisiones</b><p>Queda anotado qué se decidió, en qué paso y por qué error. Si ese registro falla, la conversación continúa.</p></li>
                 <li><b>Memoria del estudiante</b><p>El avance se guarda en Redis y en Supabase a la vez. Quien cierra la app a media lección regresa justo ahí.</p></li>
                 <li><b>Módulos y lecciones</b><p>Al terminar una lección, la API ya sabe cuál sigue. Lo agregué sin cambiar nada en la app móvil.</p></li>
-                <li><b>Cuentas y permisos</b><p>Sesiones con JWT y Row Level Security en la base, para que nadie lea el progreso de otra persona. Quedó dos días antes de lo planeado.</p></li>
+                <li><b>Cuentas y permisos</b><p>Sesiones con JWT y Row Level Security en la base, para que nadie lea el progreso de otra persona.</p></li>
                 <li><b>Protección contra saturación</b><p>Límite de solicitudes por persona, tope de 5 MB por audio y un aviso claro cuando el servicio está lleno, en vez de caerse.</p></li>
                 <li><b>Telemetría de la beta</b><p>Un punto de entrada para los datos de uso que manda la app durante la beta cerrada.</p></li>
                 <li><b>Investigación previa</b><p>Antes de programar estudié cómo deciden los sistemas de tutoría: ITS, BKT y aprendizaje por refuerzo.</p></li>
@@ -512,7 +512,6 @@
                 <div><dt>solicitudes exitosas en la prueba de carga, con 50 usuarios al mismo tiempo</dt><dd>150/150</dd></div>
                 <div><dt>o menos tardó el 95% de esas respuestas</dt><dd>5.4 s</dd></div>
                 <div><dt>pruebas automatizadas, todas en verde</dt><dd>48</dd></div>
-                <div><dt>antes de la fecha quedó listo el endpoint de conversación</dt><dd>6 días</dd></div>
               </dl>
               <p>El servicio está desplegado en Railway y la app en Flutter lo usó en la beta.</p>
             </div>
@@ -561,7 +560,7 @@
               <li>26 tablas siguen a cada ejemplar desde que llega hasta que se va</li>
               <li>5 roles y 32 permisos: cada quien hace solo lo que le toca</li>
             </ul>
-            <p class="links"><a href="#hugin-detalle">Ver qué construí</a><a href="https://github.com/Ilyavosky/hugin_munin_ng">Ver el código</a></p>
+            <p class="links"><a href="#hugin-detalle">Ver qué construí</a></p>
           </div>
         </div>
         <div class="sheet" id="hugin-detalle">

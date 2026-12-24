@@ -40,8 +40,12 @@ export function initHugin() {
     .fromTo(".board", { yPercent: 45, rotation: 9 }, { yPercent: 0, rotation: 1.5, duration: 0.7, ease: "power3.out" }, 0)
     .fromTo(".macaw", { xPercent: -30, yPercent: 60, rotation: -16 }, { xPercent: 0, yPercent: 0, rotation: -3, duration: 0.75, ease: "power3.out" }, 0.1);
 
-  const write = (ink: HTMLElement, at: number) =>
-    timeline.fromTo(ink, { clipPath: "inset(-20% 100% -20% 0)" }, { clipPath: "inset(-20% 0% -20% 0)", duration: 0.3 }, at);
+  const write = (ink: HTMLElement, at: number) => {
+    ink.innerHTML = [...ink.textContent!].map((letter) => `<span>${letter}</span>`).join("");
+    const letters = $$("span", ink);
+    letters.forEach((letter) => (letter.style.opacity = "0"));
+    timeline.to(letters, { opacity: 1, duration: 0.02, stagger: 0.28 / letters.length }, at);
+  };
   write(origin, starts[0] + 0.1);
   write(quarantine, starts[1] + 0.1);
   write(report, starts[2] + 0.1);
