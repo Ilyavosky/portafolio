@@ -405,27 +405,27 @@
             <li class="layer">
               <h2>Interfaz</h2>
               <p>Una app funciona como este equipo: por capas. Esta es la de arriba, lo que ves y tocas. Cada botón que presionas le pide algo a las capas de abajo.</p>
-              <p class="layer-case">Lo mío es lo que sigue, aunque en Hugin &amp; Munin también hice pantallas, con Angular.</p>
+              <p class="layer-case">Lo mío son las capas que siguen, aunque también he hecho pantallas: las de un sistema para el zoológico de Tuxtla, con Angular.</p>
             </li>
             <li class="layer">
               <h2>API</h2>
               <p>Es la puerta de entrada. Recibe lo que pide la pantalla, comprueba quién eres y te regresa una respuesta.</p>
-              <p class="layer-case">En Kotoba recibe la voz del alumno y le contesta hablando. Las hago con FastAPI, Ktor o Express.</p>
+              <p class="layer-case">Por ejemplo, en una app para aprender idiomas recibe la voz del alumno y le contesta hablando. Uso FastAPI, Ktor o Express.</p>
             </li>
             <li class="layer">
               <h2>Lógica</h2>
               <p>Aquí se toman las decisiones. Son las reglas propias de cada app: qué se puede hacer, cuándo y en qué orden.</p>
-              <p class="layer-case">En Kotoba decide si repites un paso o avanzas. La separo de las demás capas para cambiar una sin romper el resto: es la arquitectura hexagonal.</p>
+              <p class="layer-case">En la app de idiomas decide si el alumno repite el ejercicio o avanza. La separo de las demás capas para cambiar una sin romper el resto: es la arquitectura hexagonal.</p>
             </li>
             <li class="layer">
               <h2>Cola de trabajos</h2>
               <p>Es la fila de espera para lo que tarda. Puedes seguir usando la app mientras termina, y si algo falla se vuelve a intentar solo.</p>
-              <p class="layer-case">En Memento, armar un video pasa por aquí. Uso una cola en PostgreSQL, o Celery con Redis.</p>
+              <p class="layer-case">Por ejemplo, una app que convierte las fotos de un grupo en video lo arma aquí. Uso PostgreSQL, o Celery con Redis.</p>
             </li>
             <li class="layer">
               <h2>Datos</h2>
               <p>Es la memoria. Guarda todo para que siga ahí cuando regreses, y cuida que cada persona vea solo lo que le toca.</p>
-              <p class="layer-case">En Hugin &amp; Munin son 26 tablas con la historia de cada animal. Casi siempre uso PostgreSQL.</p>
+              <p class="layer-case">En el sistema del zoológico guarda la historia de cada animal, desde que llega hasta que se va. Casi siempre uso PostgreSQL.</p>
             </li>
           </ol>
         </div>
