@@ -469,7 +469,7 @@ main {
 
 .hero {
   --ground: var(--mist);
-  --length: 520vh;
+  --length: 760vh;
   margin-top: 0;
 }
 
@@ -508,9 +508,9 @@ main {
 
 .layer {
   position: absolute;
-  top: 24vh;
+  top: min(20vh, 12rem);
   left: var(--gutter);
-  width: min(30vw, 27rem);
+  width: min(31vw, 29rem);
 }
 
 .layer h2 {
@@ -525,6 +525,12 @@ main {
   font-size: clamp(1.125rem, 1.45vw, 1.375rem);
   font-weight: 500;
   line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.layer .layer-case {
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  font-weight: 400;
 }
 
 .js .layer {
@@ -2067,13 +2073,13 @@ html:not(.js) .kit-notes article {
   }
 
   .booth {
+    --booth: min(118cqw, 150cqh);
     position: absolute;
     top: 0;
-    right: 50%;
+    left: calc(50% - var(--booth) / 2);
     margin: 0;
-    width: min(118cqw, 150cqh);
+    width: var(--booth);
     height: auto;
-    translate: 50% 0;
     mask-image: linear-gradient(#000 calc(100cqh - 13.5rem), transparent calc(100cqh - 8.5rem));
   }
 
@@ -2158,8 +2164,17 @@ html:not(.js) .kit-notes article {
     width: min(100% - 2 * var(--gutter), 34rem);
   }
 
+  .layer h2 {
+    font-size: clamp(2.25rem, 6.4vw, 4rem);
+  }
+
   .layer p {
-    font-size: clamp(1.125rem, 2.4vw, 1.375rem);
+    margin-top: 0.6rem;
+    font-size: clamp(1.0625rem, 2.4vw, 1.375rem);
+  }
+
+  .layer .layer-case {
+    font-size: clamp(0.9375rem, 1.9vw, 1.125rem);
   }
 
   .tiles {
@@ -2427,7 +2442,7 @@ html:not(.js) .kit-notes article {
   }
 
   .booth {
-    width: 78cqw;
+    --booth: 78cqw;
     mask-image: linear-gradient(#000 calc(100cqh - 8.75rem), transparent calc(100cqh - 6.5rem));
   }
 
@@ -2760,19 +2775,26 @@ html:not(.js) .kit-notes article {
   }
 
   .layer {
-    top: 50svh;
-    bottom: auto;
-    width: calc(45vw - var(--gutter));
-    translate: 0 -50%;
+    top: 3.75rem;
+    bottom: calc(var(--toolbar) + 0.75rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: calc(47vw - var(--gutter));
   }
 
   .layer h2 {
-    font-size: 2.25rem;
+    font-size: 1.875rem;
   }
 
   .layer p {
-    margin-top: 0.5rem;
-    font-size: 1rem;
+    margin-top: 0.4rem;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+
+  .layer .layer-case {
+    font-size: 0.8125rem;
   }
 
   .agents {
@@ -2835,7 +2857,7 @@ html:not(.js) .kit-notes article {
   }
 
   .booth {
-    width: 72cqw;
+    --booth: 72cqw;
     mask-image: linear-gradient(#000 calc(100cqh - 8.25rem), transparent calc(100cqh - 6.75rem));
   }
 
@@ -3233,6 +3255,19 @@ html:not(.js) .kit-notes article {
     font-size: min(7.2vw, 11.5vh);
   }
 
+  .layer {
+    top: 5.5rem;
+  }
+
+  .layer h2 {
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+  }
+
+  .layer p {
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+  }
+
   .hero-copy p {
     margin-top: 1rem;
     font-size: 1.125rem;
@@ -3270,6 +3305,19 @@ html:not(.js) .kit-notes article {
 @media (min-width: 1024px) and (min-height: 541px) and (max-height: 660px) and (min-aspect-ratio: 1/1) {
   .hero h1 {
     font-size: min(6.4vw, 10vh);
+  }
+
+  .layer {
+    top: 4.75rem;
+  }
+
+  .layer p {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .layer .layer-case {
+    font-size: 0.875rem;
   }
 
   .rail a {

@@ -404,23 +404,28 @@
           <ol class="layers" aria-label="Las capas de un producto">
             <li class="layer">
               <h2>Interfaz</h2>
-              <p>Es lo único que ves. Todo lo que importa pasa debajo.</p>
+              <p>Una app funciona como este equipo: por capas. Esta es la de arriba, lo que ves y tocas. Cada botón que presionas le pide algo a las capas de abajo.</p>
+              <p class="layer-case">Lo mío es lo que sigue, aunque en Hugin &amp; Munin también hice pantallas, con Angular.</p>
             </li>
             <li class="layer">
               <h2>API</h2>
-              <p>FastAPI, Ktor y Express. Contratos claros, sesiones con JWT y errores que siempre tienen la misma forma.</p>
+              <p>Es la puerta de entrada. Recibe lo que pide la pantalla, comprueba quién eres y te regresa una respuesta.</p>
+              <p class="layer-case">En Kotoba recibe la voz del alumno y le contesta hablando. Las hago con FastAPI, Ktor o Express.</p>
             </li>
             <li class="layer">
               <h2>Lógica</h2>
-              <p>Arquitectura hexagonal: las reglas del negocio no dependen del framework ni de la base.</p>
+              <p>Aquí se toman las decisiones. Son las reglas propias de cada app: qué se puede hacer, cuándo y en qué orden.</p>
+              <p class="layer-case">En Kotoba decide si repites un paso o avanzas. La separo de las demás capas para cambiar una sin romper el resto: es la arquitectura hexagonal.</p>
             </li>
             <li class="layer">
               <h2>Cola de trabajos</h2>
-              <p>Lo pesado corre aparte y se reintenta si falla. Celery con Redis, o una cola en PostgreSQL.</p>
+              <p>Es la fila de espera para lo que tarda. Puedes seguir usando la app mientras termina, y si algo falla se vuelve a intentar solo.</p>
+              <p class="layer-case">En Memento, armar un video pasa por aquí. Uso una cola en PostgreSQL, o Celery con Redis.</p>
             </li>
             <li class="layer">
               <h2>Datos</h2>
-              <p>PostgreSQL con Row Level Security, para que cada persona vea solo lo suyo.</p>
+              <p>Es la memoria. Guarda todo para que siga ahí cuando regreses, y cuida que cada persona vea solo lo que le toca.</p>
+              <p class="layer-case">En Hugin &amp; Munin son 26 tablas con la historia de cada animal. Casi siempre uso PostgreSQL.</p>
             </li>
           </ol>
         </div>

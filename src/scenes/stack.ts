@@ -5,11 +5,13 @@ const FRAMES = 91;
 const DENSE = [[0, 31], [35, 45], [48, 58], [62, 72], [75, 85]];
 const available = (index: number) => index % 2 === 0 || DENSE.some(([from, to]) => index >= from && index <= to);
 const RATIO = 1200 / 1032;
+const BAR = 56;
 
 export function initStack() {
   const canvas = $<HTMLCanvasElement>("#stack-canvas");
   const context = canvas.getContext("2d")!;
   const copy = $(".hero-copy");
+  const captions = $$(".layer");
   const frames: (HTMLImageElement | undefined)[] = Array(FRAMES);
   const state = { u: 0, shift: 0 };
   let drawn = "";
@@ -48,12 +50,14 @@ export function initStack() {
 
   let width = 0;
   let copyBottom = 0;
+  let captionTop = 0;
   let height = 0;
   const resize = () => {
     const ratio = Math.min(devicePixelRatio, 2);
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     copyBottom = copy.offsetTop + copy.offsetHeight;
+    captionTop = Math.min(...captions.map((caption) => caption.offsetTop));
     canvas.width = width * ratio;
     canvas.height = height * ratio;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -69,16 +73,18 @@ export function initStack() {
     if (index < 0 || key === drawn) return;
     drawn = key;
     const beside = !compact.matches || sideways.matches;
-    const w = beside ? Math.min(height * 1.08 * RATIO, width * (sideways.matches ? 0.6 : 0.74)) : Math.min(width * 1.45, height * 0.72 * RATIO);
+    const full = Math.min(width * 1.45, height * 0.72 * RATIO);
+    const room = captionTop - BAR;
+    const fitted = Math.min(full, room * 1.12 * RATIO);
+    const w = beside ? Math.min(height * 1.08 * RATIO, width * (sideways.matches ? 0.6 : 0.74)) : full + (fitted - full) * state.shift;
     const h = w / RATIO;
     const x = beside ? width * (sideways.matches ? 0.73 : 0.705) - w / 2 : (width - w) / 2;
     const rest = Math.max(height * 0.74, copyBottom + h * 0.33);
-    const y = (beside ? height * (0.57 - state.shift * 0.045) : rest + (height * 0.4 - rest) * state.shift) - h / 2;
+    const y = (beside ? height * (0.57 - state.shift * 0.045) : rest + (BAR + room / 2 - rest) * state.shift) - h / 2;
     context.clearRect(0, 0, width, height);
     context.drawImage(frames[index]!, x, y, w, h);
   };
 
-  const captions = $$(".layer");
   const timeline = chapterTimeline("inicio");
   timeline
     .to(".hero-copy", { yPercent: -35, autoAlpha: 0, duration: 0.7 }, 0.15)
